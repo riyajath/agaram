@@ -1,0 +1,13 @@
+{
+  "title": "Sample Medical Camp Standby",
+  "photos": [
+    {
+      "src": "content/images/gallery/sample-medical-camp-1.jpg",
+      "alt": "Ambulance parked on standby at a community medical camp"
+    }
+  ],
+  "description": "Sample gallery entry illustrating ambulance standby support at community health and medical screening camps. Hidden until consented photographs are uploaded.",
+  "eventType": "Medical camp",
+  "location": "Tirunelveli",
+  "hidden": true
+}

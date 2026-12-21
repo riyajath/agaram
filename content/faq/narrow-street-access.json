@@ -1,0 +1,11 @@
+{
+  "question": "Can an ambulance reach narrow residential streets?",
+  "directAnswer": "Our Mini-PTV configuration features a compact footprint suited for tight residential lanes and locations where full-size ambulance access is difficult.",
+  "detail": "Let dispatch know about narrow lanes, gates, or parking constraints when booking so the most suitable vehicle category can be discussed.",
+  "category": "General",
+  "displayOrder": 11,
+  "relatedLink": {
+    "label": "View Our Fleet",
+    "href": "/fleet"
+  }
+}

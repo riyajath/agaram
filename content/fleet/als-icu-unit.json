@@ -1,0 +1,25 @@
+{
+  "displayName": "ALS / ICU Ambulance Unit",
+  "vehicleTypeLabel": "ALS / ICU",
+  "photos": [
+    {
+      "src": "content/images/fleet/als-icu-unit-1.jpg",
+      "alt": "Exterior view of the Advanced Life Support and ICU ambulance unit"
+    },
+    {
+      "src": "content/images/fleet/als-icu-unit-2.jpg",
+      "alt": "Interior view showing critical-care mounting points and patient stretcher"
+    }
+  ],
+  "equipmentList": [
+    "Roll-in stretcher with adjustable backrest and restraints",
+    "Multiparameter vital-signs monitoring setup",
+    "Portable transport ventilator provisions",
+    "Suction unit and airway management supplies",
+    "High-capacity oxygen delivery system",
+    "Dedicated mounting space for infusion pumps and IV fluids"
+  ],
+  "notes": "Sample entry kept hidden until verified vehicle photographs are uploaded.",
+  "displayOrder": 2,
+  "hidden": true
+}

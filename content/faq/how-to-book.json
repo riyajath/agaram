@@ -1,0 +1,11 @@
+{
+  "question": "How do I book an ambulance?",
+  "directAnswer": "Call directly for urgent requests, message on WhatsApp, or submit the online enquiry form for planned transfers and event standby.",
+  "detail": "Calling is the quickest way to coordinate immediate dispatch, while WhatsApp and the enquiry form work well for advance schedules.",
+  "category": "Booking and quotes",
+  "displayOrder": 4,
+  "relatedLink": {
+    "label": "Go to Contact Page",
+    "href": "/contact"
+  }
+}

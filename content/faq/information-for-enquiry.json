@@ -1,0 +1,11 @@
+{
+  "question": "What information should I share when making an enquiry?",
+  "directAnswer": "Share the pickup point, destination, required ambulance category, patient mobility or support needs, preferred date and time, and a contact number.",
+  "detail": "For event standby, include the venue location, event type, expected schedule, and on-site coordinator contact details.",
+  "category": "Booking and quotes",
+  "displayOrder": 6,
+  "relatedLink": {
+    "label": "Send an Enquiry",
+    "href": "/contact"
+  }
+}

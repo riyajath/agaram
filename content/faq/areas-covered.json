@@ -1,0 +1,11 @@
+{
+  "question": "Which areas does Agaram Ambulance cover?",
+  "directAnswer": "Agaram Ambulance serves Tirunelveli, Thoothukudi, Tenkasi, Kanyakumari, Virudhunagar, and Madurai across Southern Tamil Nadu for local and inter-district patient transfers.",
+  "detail": "Availability for other pickup or destination towns along southern highway routes can be confirmed directly with dispatch before booking.",
+  "category": "Coverage",
+  "displayOrder": 1,
+  "relatedLink": {
+    "label": "View Ambulance Services",
+    "href": "/services"
+  }
+}

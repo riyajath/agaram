@@ -1,0 +1,11 @@
+{
+  "question": "Do you handle inter-district patient transfers?",
+  "directAnswer": "Yes. Inter-district transfers connect Tirunelveli and surrounding Southern Tamil Nadu districts to receiving hospitals with the requested ambulance category.",
+  "detail": "Share the origin, receiving hospital city, and required onboard provisions such as oxygen or ventilator support when arranging the trip.",
+  "category": "Coverage",
+  "displayOrder": 12,
+  "relatedLink": {
+    "label": "Explore All Services",
+    "href": "/services"
+  }
+}

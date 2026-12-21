@@ -1,0 +1,19 @@
+{
+  "displayName": "Mini-PTV Unit",
+  "vehicleTypeLabel": "mini-PTV",
+  "photos": [
+    {
+      "src": "content/images/fleet/mini-ptv-unit-1.jpg",
+      "alt": "Compact exterior view of the mini patient transport vehicle"
+    }
+  ],
+  "equipmentList": [
+    "Compact exterior footprint for narrow residential lanes",
+    "Secured stretcher mounting inside an enclosed patient cabin",
+    "Basic first-aid kit for routine transit",
+    "Seating space for an accompanying attendant"
+  ],
+  "notes": "Sample entry kept hidden until verified vehicle photographs are uploaded.",
+  "displayOrder": 3,
+  "hidden": true
+}

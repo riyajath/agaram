@@ -1,0 +1,13 @@
+{
+  "title": "Sample Public Event Standby",
+  "photos": [
+    {
+      "src": "content/images/gallery/sample-event-standby-1.jpg",
+      "alt": "Ambulance positioned near a public gathering venue for standby coverage"
+    }
+  ],
+  "description": "Sample gallery entry illustrating on-site ambulance readiness for large public gatherings and concerts. Hidden until consented photographs are uploaded.",
+  "eventType": "Concert",
+  "location": "Southern Tamil Nadu",
+  "hidden": true
+}

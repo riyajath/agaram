@@ -1,0 +1,11 @@
+{
+  "question": "What types of events can you support with standby ambulances?",
+  "directAnswer": "Standby support covers public gatherings, concerts, sporting fixtures, college programmes, temple festivals, medical camps, social service events, and corporate functions.",
+  "detail": "Organisers can discuss venue access, parking placement, and vehicle category requirements directly before the event date.",
+  "category": "Event support",
+  "displayOrder": 7,
+  "relatedLink": {
+    "label": "Event Medical Support",
+    "href": "/event-support"
+  }
+}

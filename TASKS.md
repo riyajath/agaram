@@ -1,9 +1,9 @@
 | # | Chunk | Scope | Status |
 | --- | --- | --- | --- |
 | 1 | Project Scaffolding & Config | `package.json`, `tsconfig.json`, `astro.config.mjs`, `.env.example`, `.gitignore`, `public/robots.txt`, `src/styles/global.css` | Done (`46e43b0`) |
-| 2 | Core & Services Content | `content/site-settings.json`, `content/home.json`, `content/about.json`, 6 `content/services/*.json` | Done |
-| 3 | Collections Content | `content/fleet/*.json`, `content/faq/*.json` (min 12), `content/gallery/*.json`, `content/seo/*.json` | In Progress |
-| 4 | Core Libs & Types | `src/lib/content.ts`, `src/lib/guards.ts`, `src/lib/analytics.ts` | To Do |
+| 2 | Core & Services Content | `content/site-settings.json`, `content/home.json`, `content/about.json`, 6 `content/services/*.json` | Done (`41511f5`) |
+| 3 | Collections Content | `content/fleet/*.json`, `content/faq/*.json` (min 12), `content/gallery/*.json`, `content/seo/*.json` | Done |
+| 4 | Core Libs & Types | `src/lib/content.ts`, `src/lib/guards.ts`, `src/lib/analytics.ts` | In Progress |
 | 5 | WhatsApp & Form Validation | `src/lib/whatsapp.ts`, `src/lib/validation.ts` | To Do |
 | 6 | SEO Builder & Build Guard | `src/lib/seo.ts`, `scripts/validate-content.ts` | To Do |
 | 7 | Keystatic Admin | `keystatic.config.ts`, `src/pages/keystatic/[...params].astro` | To Do |

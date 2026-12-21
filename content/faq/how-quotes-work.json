@@ -1,0 +1,11 @@
+{
+  "question": "How are ambulance quotes calculated?",
+  "directAnswer": "Quotes depend on the ambulance category, pickup and drop locations, distance, waiting time, and any required onboard support equipment.",
+  "detail": "Dispatch shares the applicable fare details directly once the route, vehicle category, and standby or transfer requirements are confirmed.",
+  "category": "Booking and quotes",
+  "displayOrder": 5,
+  "relatedLink": {
+    "label": "Request a Quote",
+    "href": "/contact"
+  }
+}

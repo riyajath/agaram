@@ -1,0 +1,11 @@
+{
+  "question": "Do you support hospital and inter-facility patient transfers?",
+  "directAnswer": "Yes. Hospitals, clinics, and nursing homes can coordinate inter-facility transfers, discharges, and higher-acuity transport directly through dispatch or the enquiry form.",
+  "detail": "Sharing sending and receiving facility details along with required equipment helps ensure the requested vehicle setup is confirmed before departure.",
+  "category": "Hospitals and corporates",
+  "displayOrder": 9,
+  "relatedLink": {
+    "label": "Hospital & Corporate Support",
+    "href": "/hospital-and-corporate"
+  }
+}

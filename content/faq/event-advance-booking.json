@@ -1,0 +1,11 @@
+{
+  "question": "How far in advance should we book event standby coverage?",
+  "directAnswer": "Reach out as early as your event date and venue details are confirmed so vehicle availability and standby setup can be planned.",
+  "detail": "Earlier coordination helps align entry points, standby duration, and ambulance category with your organiser schedule.",
+  "category": "Event support",
+  "displayOrder": 8,
+  "relatedLink": {
+    "label": "Request Event Coverage",
+    "href": "/event-support"
+  }
+}

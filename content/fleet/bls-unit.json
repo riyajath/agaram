@@ -1,0 +1,24 @@
+{
+  "displayName": "BLS Ambulance Unit",
+  "vehicleTypeLabel": "BLS",
+  "photos": [
+    {
+      "src": "content/images/fleet/bls-unit-1.jpg",
+      "alt": "Exterior view of the Basic Life Support ambulance unit"
+    },
+    {
+      "src": "content/images/fleet/bls-unit-2.jpg",
+      "alt": "Interior cabin showing secured stretcher and basic support layout"
+    }
+  ],
+  "equipmentList": [
+    "Secured patient stretcher with restraint straps",
+    "Basic first-aid and wound-care supplies",
+    "Vital-signs monitoring provisions",
+    "Medical oxygen cylinder with regulator and flow meter",
+    "Seating for an accompanying attendant"
+  ],
+  "notes": "Sample entry kept hidden until verified vehicle photographs are uploaded.",
+  "displayOrder": 1,
+  "hidden": true
+}

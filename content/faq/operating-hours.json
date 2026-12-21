@@ -1,0 +1,11 @@
+{
+  "question": "What are your operating hours?",
+  "directAnswer": "Dispatch operates 24 hours a day, 7 days a week for ambulance transport, hospital transfers, and scheduled standby requests.",
+  "detail": "Urgent requests are best handled by calling dispatch directly so pickup details and vehicle category can be confirmed right away.",
+  "category": "General",
+  "displayOrder": 2,
+  "relatedLink": {
+    "label": "Contact Dispatch",
+    "href": "/contact"
+  }
+}

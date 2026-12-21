@@ -1,0 +1,11 @@
+{
+  "question": "Can organisations arrange recurring or corporate ambulance support?",
+  "directAnswer": "Corporate teams and institutions can submit an enquiry to discuss recurring workplace standby, scheduled transfers, or event-based medical transport coverage.",
+  "detail": "Terms, scheduling, and vehicle category requirements are tailored directly during coordination with your operations or administrative contact.",
+  "category": "Hospitals and corporates",
+  "displayOrder": 10,
+  "relatedLink": {
+    "label": "Hospital & Corporate Support",
+    "href": "/hospital-and-corporate"
+  }
+}

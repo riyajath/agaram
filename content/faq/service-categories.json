@@ -1,0 +1,11 @@
+{
+  "question": "What ambulance service categories are available?",
+  "directAnswer": "Available categories are BLS, ALS, Mini-PTV, Ventilator / ICU, Cardiac, and Oxygen ambulance configurations suited to different transport needs.",
+  "detail": "If you are unsure which category fits the patient's condition, describe the situation when calling so dispatch can help match an appropriate setup.",
+  "category": "General",
+  "displayOrder": 3,
+  "relatedLink": {
+    "label": "Explore All Services",
+    "href": "/services"
+  }
+}
