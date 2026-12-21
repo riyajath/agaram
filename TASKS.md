@@ -11,6 +11,6 @@
 | 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | Done (`5330bf1`) |
 | 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | Done (`11dc95b`) |
 | 11 | Enquiry & Info Pages | `event-support.astro`, `hospital-and-corporate.astro`, `about.astro`, `contact.astro` | Done (`3d6ceb8`) |
-| 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | Done |
-| 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | In Progress |
-| 14 | Final Verification | Checks, lint, tests, build validation, <= 100 KB gz JS budget, token/a11y audit | To Do |
+| 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | Done (`da545bc`) |
+| 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | Done |
+| 14 | Final Verification | Checks, tests, build validation, <= 100 KB gz JS budget, token/a11y audit (`eslint.config.*` & launch owner data pending) | Done |
