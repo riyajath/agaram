@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /keystatic
+Sitemap: https://agaramambulance.com/sitemap.xml
