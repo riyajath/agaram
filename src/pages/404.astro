@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteSettings } from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+const settings = getSiteSettings();
+
+function isUsableValue(value: string | undefined): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && !trimmed.toUpperCase().includes('PLACEHOLDER');
+}
+
+const trimmedPhone = settings.primaryPhone.trim();
+const hasPhone = isUsableValue(trimmedPhone);
+const telHref = hasPhone ? `tel:${trimmedPhone.replace(/[^\d+]/g, '')}` : '';
+
+const trimmedWa = settings.whatsappNumber.trim();
+const usableWa = isUsableValue(trimmedWa) ? trimmedWa : '';
+const hasWhatsApp = usableWa.length > 0 || hasPhone;
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(
+      usableWa,
+      hasPhone ? trimmedPhone : '',
+      settings.whatsappGreeting
+    )
+  : '';
+
+const pageTitle = `Page Not Found | ${settings.businessName}`;
+const pageDescription = `The page you requested could not be found on ${settings.businessName}. Return to the homepage or contact our team directly.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  pathname="/404"
+  forceNoIndex={true}
+>
+  <section class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+    <div class="max-w-2xl space-y-4">
+      <p class="inline-flex rounded-full border border-ink/20 bg-major/20 px-3.5 py-1 text-sm font-semibold text-ink">
+        Error 404
+      </p>
+      <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Page not found
+      </h1>
+      <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+        The link may be outdated or the address may have been typed incorrectly. Use the links below to find what you need or reach {settings.businessName} directly.
+      </p>
+    </div>
+
+    {(hasPhone || hasWhatsApp) && (
+      <div class="flex flex-wrap gap-3">
+        {hasPhone && (
+          <a
+            href={telHref}
+            data-track="call_click"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Call {trimmedPhone}
+          </a>
+        )}
+        {hasWhatsApp && (
+          <a
+            href={waHref}
+            data-track="whatsapp_click"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Chat on WhatsApp
+          </a>
+        )}
+      </div>
+    )}
+
+    <nav aria-label="Helpful pages" class="border-t border-ink/15 pt-8">
+      <h2 class="mb-4 text-lg font-bold text-ink">Helpful pages</h2>
+      <ul class="flex flex-wrap gap-3">
+        <li>
+          <a
+            href="/"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            href="/services"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Services
+          </a>
+        </li>
+        <li>
+          <a
+            href="/fleet"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Fleet
+          </a>
+        </li>
+        <li>
+          <a
+            href="/contact"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+</BaseLayout>

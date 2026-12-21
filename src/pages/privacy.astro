@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSeoMeta, getSiteSettings } from '@/lib/content';
+
+const settings = getSiteSettings();
+const seo = getSeoMeta('privacy');
+
+const trimmedEmail = settings.email.trim();
+const hasEmail =
+  trimmedEmail.length > 0 && !trimmedEmail.toUpperCase().includes('PLACEHOLDER');
+const mailtoHref = hasEmail ? `mailto:${trimmedEmail}` : '';
+
+const TRACKED_EVENTS = [
+  'call_click',
+  'whatsapp_click',
+  'event_form_start',
+  'hospital_form_start',
+  'event_form_send',
+  'hospital_form_send',
+] as const;
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/privacy">
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Privacy Notice
+        </h1>
+        <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+          This notice explains in plain language how this website handles information when you browse or prepare an enquiry for {settings.businessName}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="max-w-3xl space-y-8">
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <h2 class="text-xl font-bold tracking-tight text-ink">
+          Enquiry forms
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          All Event Support and Hospital &amp; Corporate form entries stay strictly in your browser. Nothing you enter in a form is sent to or stored on a server or database.
+        </p>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          When you submit a form, the page generates a <code class="rounded bg-major/20 px-1.5 py-0.5 text-sm font-semibold text-ink">wa.me</code> WhatsApp link containing your formatted message. Nothing is transmitted until you choose to send that message directly inside WhatsApp.
+        </p>
+      </section>
+
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <h2 class="text-xl font-bold tracking-tight text-ink">
+          Cookies &amp; tracking
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          This website sets zero cookies, uses zero advertising trackers, and does not show cookie consent banners. We do not build personal profiles or track visitors across other websites.
+        </p>
+      </section>
+
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <h2 class="text-xl font-bold tracking-tight text-ink">
+          Analytics
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          In production only, this website uses cookie-free Umami Cloud analytics to record aggregate pageviews, referrers, device type, and 6 zero-property interaction events so we can understand how visitors use the site.
+        </p>
+        <ul class="flex flex-wrap gap-2 pt-1" aria-label="Tracked interaction events">
+          {TRACKED_EVENTS.map((eventName) => (
+            <li class="rounded-md border border-ink/20 bg-major/15 px-3 py-1 text-sm font-medium text-ink">
+              <code>{eventName}</code>
+            </li>
+          ))}
+        </ul>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          These interaction events carry no properties—no names, phone numbers, email addresses, or form text are ever sent to analytics.
+        </p>
+      </section>
+
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <h2 class="text-xl font-bold tracking-tight text-ink">
+          Third-party links
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          Links to external services such as WhatsApp, Google Maps, and social profiles open outside this website. Once you leave this site, those services handle data under their own privacy policies.
+        </p>
+      </section>
+
+      <section class="space-y-4 rounded-lg border border-ink/20 bg-major/10 p-6 text-ink">
+        <h2 class="text-xl font-bold tracking-tight text-ink">
+          Contact for privacy questions
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/90">
+          If you have any questions about this privacy notice or how {settings.businessName} handles your enquiry once you contact us, please reach out through our contact page{hasEmail ? ' or by email below' : ''}.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/contact"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Contact {settings.businessName}
+          </a>
+          {hasEmail && (
+            <a
+              href={mailtoHref}
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center break-all rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {trimmedEmail}
+            </a>
+          )}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,173 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  getFaqs,
+  getSeoMeta,
+  type FaqCategory,
+  type FaqEntry,
+} from '@/lib/content';
+import { buildFaqPageJsonLd } from '@/lib/seo';
+
+const seo = getSeoMeta('faq');
+const faqs = getFaqs();
+const faqJsonLd = buildFaqPageJsonLd(faqs);
+
+const CATEGORY_ORDER: readonly FaqCategory[] = [
+  'General',
+  'Booking and quotes',
+  'Event support',
+  'Hospitals and corporates',
+  'Coverage',
+];
+
+const CATEGORY_ANCHORS: Record<FaqCategory, string> = {
+  General: 'general',
+  'Booking and quotes': 'booking-and-quotes',
+  'Event support': 'event-support',
+  'Hospitals and corporates': 'hospitals-and-corporates',
+  Coverage: 'coverage',
+};
+
+interface FaqGroup {
+  category: FaqCategory;
+  anchor: string;
+  items: FaqEntry[];
+}
+
+const groupedFaqs: FaqGroup[] = CATEGORY_ORDER.map((category) => ({
+  category,
+  anchor: CATEGORY_ANCHORS[category],
+  items: faqs.filter((faq) => faq.category === category),
+})).filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  pathname="/faq"
+  extraJsonLd={[faqJsonLd]}
+>
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Frequently Asked Questions
+        </h1>
+        <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+          Clear answers on ambulance categories, booking, quotes, event standby, hospital and corporate support, and service coverage.
+        </p>
+      </div>
+
+      {groupedFaqs.length > 0 && (
+        <nav aria-label="FAQ categories" class="w-full">
+          <ul class="flex flex-wrap gap-2">
+            {groupedFaqs.map((group) => (
+              <li>
+                <a
+                  href={`#${group.anchor}`}
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/20 bg-major/15 px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  {group.category}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="flex flex-col gap-12">
+      {groupedFaqs.map((group) => (
+        <section
+          id={group.anchor}
+          aria-labelledby={`${group.anchor}-heading`}
+          class="scroll-mt-24 space-y-5"
+        >
+          <div class="border-b border-ink/15 pb-3">
+            <h2
+              id={`${group.anchor}-heading`}
+              class="break-words text-2xl font-bold tracking-tight text-ink"
+            >
+              {group.category}
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {group.items.map((faq) => {
+              const hasDetail =
+                typeof faq.detail === 'string' && faq.detail.trim().length > 0;
+              const hasRelatedLink =
+                faq.relatedLink !== undefined &&
+                faq.relatedLink.href.trim().length > 0 &&
+                faq.relatedLink.label.trim().length > 0;
+
+              return (
+                <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+                  <div class="space-y-3">
+                    <h3 class="break-words text-lg font-bold leading-snug text-ink">
+                      {faq.question}
+                    </h3>
+                    <p class="break-words text-base font-medium leading-relaxed text-ink">
+                      {faq.directAnswer}
+                    </p>
+                    {hasDetail && (
+                      <p class="break-words text-sm leading-relaxed text-ink/85 sm:text-base">
+                        {faq.detail}
+                      </p>
+                    )}
+                  </div>
+
+                  {hasRelatedLink && faq.relatedLink && (
+                    <div class="pt-1">
+                      <a
+                        href={faq.relatedLink.href}
+                        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                      >
+                        {faq.relatedLink.label}
+                      </a>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="w-full border-t border-ink/15 bg-major/15 py-10 text-ink sm:py-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+          Still Have Questions or Ready to Enquire?
+        </h2>
+        <p class="break-words text-sm leading-relaxed text-ink/85 sm:text-base">
+          Reach our team directly or use a structured enquiry form for event standby and institutional requirements.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/contact"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Contact Us
+        </a>
+        <a
+          href="/event-support"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Event Support
+        </a>
+        <a
+          href="/hospital-and-corporate"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Hospital & Corporate
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
