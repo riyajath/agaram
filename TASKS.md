@@ -7,9 +7,9 @@
 | 5 | WhatsApp & Form Validation | `src/lib/whatsapp.ts`, `src/lib/validation.ts` | Done (`939aa2d`) |
 | 6 | SEO Builder & Build Guard | `src/lib/seo.ts`, `scripts/validate-content.ts` | Done (`21d0f73`) |
 | 7 | Keystatic Admin | `keystatic.config.ts`, `src/middleware.ts` (`@keystatic/astro` auto-injects routes) | Done (`9c9895d`) |
-| 8 | Layout & Chrome Components | `JsonLd.astro`, `EmergencyBar.astro`, `Header.astro`, `Footer.astro`, `BaseLayout.astro` | Done |
-| 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | In Progress |
-| 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | To Do |
+| 8 | Layout & Chrome Components | `JsonLd.astro`, `EmergencyBar.astro`, `Header.astro`, `Footer.astro`, `BaseLayout.astro` | Done (`5382839`) |
+| 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | Done |
+| 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | In Progress |
 | 11 | Enquiry & Info Pages | `event-support.astro`, `hospital-and-corporate.astro`, `about.astro`, `contact.astro` | To Do |
 | 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | To Do |
 | 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | To Do |

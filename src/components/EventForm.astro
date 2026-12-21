@@ -1,0 +1,523 @@
+---
+import { EVENT_TYPES } from '@/lib/validation';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+interface Props {
+  primaryPhone: string;
+  whatsappNumber: string;
+  whatsappGreeting: string;
+  domain: string;
+}
+
+const { primaryPhone, whatsappNumber, whatsappGreeting, domain } = Astro.props;
+
+function isUsableContact(value: string): boolean {
+  const trimmed = value.trim();
+  return trimmed.length > 0 && !trimmed.toUpperCase().includes('PLACEHOLDER');
+}
+
+const hasPhone = isUsableContact(primaryPhone);
+const telHref = hasPhone ? `tel:${primaryPhone.replace(/[^\d+]/g, '')}` : '';
+const targetWaPhone = whatsappNumber.trim() || primaryPhone.trim();
+const hasWhatsApp = isUsableContact(targetWaPhone);
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(whatsappNumber, primaryPhone, whatsappGreeting)
+  : '';
+---
+
+<div
+  class="w-full max-w-full min-w-0 rounded-lg border border-ink/20 bg-base p-4 text-ink sm:p-6"
+  data-event-form-wrapper
+  data-primary-phone={primaryPhone}
+  data-whatsapp-number={whatsappNumber}
+  data-domain={domain}
+>
+  <form id="event-form" novalidate class="flex flex-col gap-5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="event-form-name" class="text-sm font-semibold text-ink">
+          Full name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="event-form-name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-name-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="event-form-phone" class="text-sm font-semibold text-ink">
+          Phone number <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="event-form-phone"
+          name="phone"
+          type="tel"
+          required
+          autocomplete="tel"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-phone-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label
+          for="event-form-organisation"
+          class="text-sm font-semibold text-ink"
+        >
+          Organisation <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="event-form-organisation"
+          name="organisation"
+          type="text"
+          required
+          autocomplete="organization"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-organisation-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="event-form-eventType" class="text-sm font-semibold text-ink">
+          Event type <span aria-hidden="true">*</span>
+        </label>
+        <select
+          id="event-form-eventType"
+          name="eventType"
+          required
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <option value="">Select event type</option>
+          {EVENT_TYPES.map((type) => <option value={type}>{type}</option>)}
+        </select>
+        <p
+          id="event-form-eventType-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="event-form-eventDate" class="text-sm font-semibold text-ink">
+          Event date <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="event-form-eventDate"
+          name="eventDate"
+          type="date"
+          required
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-eventDate-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="event-form-venue" class="text-sm font-semibold text-ink">
+          Venue / district <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="event-form-venue"
+          name="venue"
+          type="text"
+          required
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-venue-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label
+          for="event-form-expectedCrowd"
+          class="text-sm font-semibold text-ink"
+        >
+          Expected crowd (optional)
+        </label>
+        <input
+          id="event-form-expectedCrowd"
+          name="expectedCrowd"
+          type="number"
+          min="1"
+          max="1000000"
+          step="1"
+          inputmode="numeric"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        />
+        <p
+          id="event-form-expectedCrowd-error"
+          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        ></p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <label
+            for="event-form-startTime"
+            class="text-sm font-semibold text-ink"
+          >
+            Start time (optional)
+          </label>
+          <input
+            id="event-form-startTime"
+            name="startTime"
+            type="time"
+            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          />
+          <p
+            id="event-form-startTime-error"
+            class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          ></p>
+        </div>
+
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <label
+            for="event-form-endTime"
+            class="text-sm font-semibold text-ink"
+          >
+            End time (optional)
+          </label>
+          <input
+            id="event-form-endTime"
+            name="endTime"
+            type="time"
+            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          />
+          <p
+            id="event-form-endTime-error"
+            class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label
+        for="event-form-supportNeeded"
+        class="text-sm font-semibold text-ink"
+      >
+        Support needed (optional)
+      </label>
+      <textarea
+        id="event-form-supportNeeded"
+        name="supportNeeded"
+        rows="3"
+        maxlength="120"
+        class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      ></textarea>
+      <p
+        id="event-form-supportNeeded-error"
+        class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+      ></p>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="event-form-preview" class="text-sm font-semibold text-ink">
+        WhatsApp message preview
+      </label>
+      <textarea
+        id="event-form-preview"
+        readonly
+        rows="8"
+        class="min-h-[44px] w-full rounded-md border border-ink/20 bg-major/10 px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        id="event-form-submit"
+        type="submit"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-6 py-2.5 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        Send via WhatsApp
+      </button>
+
+      <a
+        href="/privacy"
+        class="inline-flex min-h-[44px] items-center text-sm font-medium text-ink underline underline-offset-4 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        Privacy policy
+      </a>
+    </div>
+
+    <div
+      id="event-form-confirmation"
+      role="status"
+      aria-live="polite"
+      class="hidden rounded-md border-2 border-major bg-major/20 p-4 text-ink"
+    >
+      <p class="text-sm font-semibold text-ink">
+        Tap Send in WhatsApp to complete your request. Our team will respond shortly.
+      </p>
+      <a
+        id="event-form-whatsapp-fallback"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-4 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:border-major focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        Open WhatsApp directly
+      </a>
+    </div>
+  </form>
+
+  <noscript>
+    <div class="mt-4 rounded-md border border-ink/25 bg-major/15 p-4 text-sm text-ink">
+      <p class="font-semibold text-ink">
+        JavaScript is required to use this form.
+      </p>
+      {(telHref || waHref) && (
+        <div class="mt-3 flex flex-wrap gap-3">
+          {telHref && (
+            <a
+              href={telHref}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-4 py-2 font-semibold text-ink underline underline-offset-4"
+            >
+              Call {primaryPhone}
+            </a>
+          )}
+          {waHref && (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-4 py-2 font-semibold text-ink"
+            >
+              Message on WhatsApp
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </noscript>
+</div>
+
+<script>
+  import {
+    getTodayIsoDate,
+    validateEventForm,
+    type EventFormRawValues,
+    type FieldErrors,
+  } from '@/lib/validation';
+  import {
+    buildEventMessage,
+    buildEventWhatsAppUrl,
+    type EventEnquiryInput,
+  } from '@/lib/whatsapp';
+  import { trackEvent } from '@/lib/analytics';
+
+  type EventFieldKey = keyof EventFormRawValues;
+  type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  const FIELD_KEYS: readonly EventFieldKey[] = [
+    'name',
+    'phone',
+    'organisation',
+    'eventType',
+    'eventDate',
+    'venue',
+    'expectedCrowd',
+    'startTime',
+    'endTime',
+    'supportNeeded',
+  ];
+
+  function toPreviewInput(values: EventFormRawValues): EventEnquiryInput {
+    const rawCrowd = (values.expectedCrowd ?? '').trim();
+    const parsedCrowd = /^\d+$/.test(rawCrowd)
+      ? Number.parseInt(rawCrowd, 10)
+      : undefined;
+
+    return {
+      name: values.name,
+      phone: values.phone,
+      organisation: values.organisation,
+      eventType: values.eventType,
+      eventDate: values.eventDate,
+      venue: values.venue,
+      ...(parsedCrowd !== undefined && parsedCrowd > 0
+        ? { expectedCrowd: parsedCrowd }
+        : {}),
+      ...(values.startTime ? { startTime: values.startTime } : {}),
+      ...(values.endTime ? { endTime: values.endTime } : {}),
+      ...(values.supportNeeded ? { supportNeeded: values.supportNeeded } : {}),
+    };
+  }
+
+  function initEventForm(): void {
+    const wrapper = document.querySelector<HTMLElement>(
+      '[data-event-form-wrapper]'
+    );
+    const form = document.getElementById('event-form');
+    if (!wrapper || !(form instanceof HTMLFormElement)) return;
+    if (form.dataset.eventFormInitialized === 'true') return;
+    form.dataset.eventFormInitialized = 'true';
+
+    const primaryPhone = wrapper.dataset.primaryPhone ?? '';
+    const whatsappNumber = wrapper.dataset.whatsappNumber ?? '';
+    const domain = wrapper.dataset.domain ?? '';
+
+    const previewEl = document.getElementById('event-form-preview');
+    const confirmationEl = document.getElementById('event-form-confirmation');
+    const fallbackLink = document.getElementById('event-form-whatsapp-fallback');
+    const eventDateInput = document.getElementById('event-form-eventDate');
+
+    if (eventDateInput instanceof HTMLInputElement) {
+      eventDateInput.min = getTodayIsoDate();
+    }
+
+    let hasTrackedStart = false;
+    let hasAttemptedSubmit = false;
+
+    function getFieldControl(key: EventFieldKey): FormControl | null {
+      const el = document.getElementById(`event-form-${key}`);
+      if (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLSelectElement ||
+        el instanceof HTMLTextAreaElement
+      ) {
+        return el;
+      }
+      return null;
+    }
+
+    function readValues(): EventFormRawValues {
+      return {
+        name: getFieldControl('name')?.value ?? '',
+        phone: getFieldControl('phone')?.value ?? '',
+        organisation: getFieldControl('organisation')?.value ?? '',
+        eventType: getFieldControl('eventType')?.value ?? '',
+        eventDate: getFieldControl('eventDate')?.value ?? '',
+        venue: getFieldControl('venue')?.value ?? '',
+        expectedCrowd: getFieldControl('expectedCrowd')?.value ?? '',
+        startTime: getFieldControl('startTime')?.value ?? '',
+        endTime: getFieldControl('endTime')?.value ?? '',
+        supportNeeded: getFieldControl('supportNeeded')?.value ?? '',
+      };
+    }
+
+    function setFieldError(key: EventFieldKey, message: string | undefined): void {
+      const control = getFieldControl(key);
+      const errorId = `event-form-${key}-error`;
+      const errorEl = document.getElementById(errorId);
+
+      if (message) {
+        if (control) {
+          control.setAttribute('aria-invalid', 'true');
+          control.setAttribute('aria-describedby', errorId);
+          control.classList.add('border-accent');
+        }
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        }
+      } else {
+        if (control) {
+          control.removeAttribute('aria-invalid');
+          control.removeAttribute('aria-describedby');
+          control.classList.remove('border-accent');
+        }
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function updatePreview(): void {
+      if (!(previewEl instanceof HTMLTextAreaElement)) return;
+      const values = readValues();
+      previewEl.value = buildEventMessage(toPreviewInput(values), domain);
+    }
+
+    function applyValidation(focusFirstInvalid: boolean): EventEnquiryInput | null {
+      const values = readValues();
+      const result = validateEventForm(values);
+      const errors: FieldErrors<EventFormRawValues> = result.valid
+        ? {}
+        : result.errors;
+
+      let firstInvalidControl: FormControl | null = null;
+      for (const key of FIELD_KEYS) {
+        const message = errors[key];
+        setFieldError(key, message);
+        if (message && !firstInvalidControl) {
+          firstInvalidControl = getFieldControl(key);
+        }
+      }
+
+      if (!result.valid) {
+        if (focusFirstInvalid && firstInvalidControl) {
+          firstInvalidControl.focus();
+        }
+        return null;
+      }
+
+      return result.data;
+    }
+
+    function handleInteraction(): void {
+      if (!hasTrackedStart) {
+        hasTrackedStart = true;
+        trackEvent('event_form_start');
+      }
+      updatePreview();
+      if (hasAttemptedSubmit) {
+        applyValidation(false);
+      }
+    }
+
+    form.addEventListener('input', handleInteraction);
+    form.addEventListener('change', handleInteraction);
+
+    form.addEventListener('submit', (event: SubmitEvent) => {
+      event.preventDefault();
+      hasAttemptedSubmit = true;
+
+      const validData = applyValidation(true);
+      if (!validData) {
+        if (confirmationEl) {
+          confirmationEl.classList.add('hidden');
+        }
+        return;
+      }
+
+      const url = buildEventWhatsAppUrl(validData, {
+        whatsappNumber,
+        primaryPhone,
+        domain,
+      });
+
+      trackEvent('event_form_send');
+      window.open(url, '_blank', 'noopener,noreferrer');
+
+      if (fallbackLink instanceof HTMLAnchorElement) {
+        fallbackLink.href = url;
+      }
+      if (confirmationEl) {
+        confirmationEl.classList.remove('hidden');
+      }
+    });
+
+    updatePreview();
+  }
+
+  initEventForm();
+</script>

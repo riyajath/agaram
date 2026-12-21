@@ -1,0 +1,275 @@
+---
+import type { GalleryEntry } from '@/lib/content';
+import { resolvePhotoAlt } from '@/lib/content';
+
+interface Props {
+  entries: GalleryEntry[];
+}
+
+const { entries } = Astro.props;
+
+const EVENT_TYPE_ORDER = [
+  'Political event',
+  'Concert',
+  'Social service',
+  'Medical camp',
+  'Other',
+] as const;
+
+function normalizePhotoSrc(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://')
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+
+const presentTypes = new Set<string>();
+for (const entry of entries) {
+  presentTypes.add(entry.eventType ?? 'Other');
+}
+
+const orderedTypes: string[] = [];
+for (const knownType of EVENT_TYPE_ORDER) {
+  if (presentTypes.has(knownType)) {
+    orderedTypes.push(knownType);
+    presentTypes.delete(knownType);
+  }
+}
+for (const extraType of Array.from(presentTypes).sort()) {
+  orderedTypes.push(extraType);
+}
+---
+
+<section
+  class="w-full max-w-full min-w-0"
+  data-gallery-root
+  aria-label="Event gallery"
+>
+  {
+    entries.length === 0 ? (
+      <div class="rounded-lg border border-ink/20 bg-base p-8 text-center text-ink">
+        <p class="text-base font-semibold text-ink">No gallery photos published yet</p>
+        <p class="mt-2 text-sm text-ink/80">
+          Event photos and coverage highlights will appear here once published.
+        </p>
+      </div>
+    ) : (
+      <div class="flex flex-col gap-6">
+        {orderedTypes.length >= 1 && (
+          <div
+            class="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filter gallery by event type"
+          >
+            <button
+              type="button"
+              data-gallery-filter="All"
+              aria-pressed="true"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-major bg-major px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              All
+            </button>
+            {orderedTypes.map((eventType) => (
+              <button
+                type="button"
+                data-gallery-filter={eventType}
+                aria-pressed="false"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-medium text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                {eventType}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <p
+          data-gallery-status
+          aria-live="polite"
+          class="text-sm font-medium text-ink/80"
+        >
+          Showing {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+        </p>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {entries.map((entry, entryIndex) => {
+            const eventType = entry.eventType ?? 'Other';
+            const groupId = entry.slug ?? `gallery-group-${entryIndex}`;
+            const rawPhotos = Array.isArray(entry.photos) ? entry.photos : [];
+            const normalizedPhotos = rawPhotos
+              .map((photo) => {
+                const src = normalizePhotoSrc(photo.src);
+                const alt = resolvePhotoAlt(photo, entry.title);
+                return { src, alt };
+              })
+              .filter((photo) => photo.src.length > 0);
+
+            const mainPhoto = normalizedPhotos[0];
+            const extraPhotos = normalizedPhotos.slice(1);
+
+            return (
+              <article
+                data-gallery-card
+                data-event-type={eventType}
+                class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink"
+              >
+                {mainPhoto && (
+                  <div class="flex flex-col gap-2 p-3 pb-0">
+                    <button
+                      type="button"
+                      data-lightbox-trigger
+                      data-lightbox-group={groupId}
+                      data-lightbox-src={mainPhoto.src}
+                      data-lightbox-alt={mainPhoto.alt}
+                      data-lightbox-caption={entry.title}
+                      class="group block min-h-[44px] w-full overflow-hidden rounded-md border border-ink/15 bg-ink/5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <img
+                        src={mainPhoto.src}
+                        alt={mainPhoto.alt}
+                        loading="lazy"
+                        decoding="async"
+                        class="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
+                      />
+                    </button>
+
+                    {extraPhotos.length > 0 && (
+                      <div class="flex flex-wrap gap-2">
+                        {extraPhotos.map((photo) => (
+                          <button
+                            type="button"
+                            data-lightbox-trigger
+                            data-lightbox-group={groupId}
+                            data-lightbox-src={photo.src}
+                            data-lightbox-alt={photo.alt}
+                            data-lightbox-caption={entry.title}
+                            class="block min-h-[44px] min-w-[44px] overflow-hidden rounded border border-ink/20 bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                          >
+                            <img
+                              src={photo.src}
+                              alt={photo.alt}
+                              loading="lazy"
+                              decoding="async"
+                              class="h-11 w-14 object-cover"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div class="flex flex-1 flex-col gap-2 p-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <h3 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">
+                      {entry.title}
+                    </h3>
+                    {entry.eventType && (
+                      <span class="inline-block shrink-0 rounded-full bg-major/25 px-2.5 py-1 text-xs font-semibold text-ink">
+                        {entry.eventType}
+                      </span>
+                    )}
+                  </div>
+
+                  {(entry.eventDate || entry.location) && (
+                    <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink/80">
+                      {entry.eventDate && <span>{entry.eventDate}</span>}
+                      {entry.location && (
+                        <span class="break-words">{entry.location}</span>
+                      )}
+                    </div>
+                  )}
+
+                  {entry.description && (
+                    <p class="mt-1 break-words text-sm text-ink/90">
+                      {entry.description}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div
+          data-gallery-empty
+          role="status"
+          class="hidden rounded-lg border border-ink/20 bg-base p-6 text-center text-sm text-ink"
+        >
+          No gallery entries match the selected category.
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  function initGalleryFilters(): void {
+    const roots = document.querySelectorAll<HTMLElement>('[data-gallery-root]');
+
+    roots.forEach((root) => {
+      if (root.dataset.galleryInitialized === 'true') return;
+      root.dataset.galleryInitialized = 'true';
+
+      const filterButtons = Array.from(
+        root.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]')
+      );
+      const cards = Array.from(
+        root.querySelectorAll<HTMLElement>('[data-gallery-card]')
+      );
+      const statusEl = root.querySelector<HTMLElement>('[data-gallery-status]');
+      const emptyEl = root.querySelector<HTMLElement>('[data-gallery-empty]');
+
+      if (filterButtons.length === 0 || cards.length === 0) return;
+
+      function applyFilter(selectedType: string): void {
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardType = card.dataset.eventType ?? 'Other';
+          const isVisible = selectedType === 'All' || cardType === selectedType;
+          card.hidden = !isVisible;
+          card.classList.toggle('hidden', !isVisible);
+          if (isVisible) visibleCount += 1;
+        });
+
+        filterButtons.forEach((button) => {
+          const isActive = (button.dataset.galleryFilter ?? '') === selectedType;
+          button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          button.classList.toggle('bg-major', isActive);
+          button.classList.toggle('border-major', isActive);
+          button.classList.toggle('font-semibold', isActive);
+          button.classList.toggle('bg-base', !isActive);
+          button.classList.toggle('border-ink/25', !isActive);
+          button.classList.toggle('font-medium', !isActive);
+        });
+
+        if (statusEl) {
+          const noun = visibleCount === 1 ? 'entry' : 'entries';
+          statusEl.textContent =
+            selectedType === 'All'
+              ? `Showing ${visibleCount} ${noun}`
+              : `Showing ${visibleCount} ${noun} for ${selectedType}`;
+        }
+
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visibleCount > 0);
+        }
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filterValue = button.dataset.galleryFilter ?? 'All';
+          applyFilter(filterValue);
+        });
+      });
+    });
+  }
+
+  initGalleryFilters();
+</script>
