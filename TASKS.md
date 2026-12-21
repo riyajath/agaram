@@ -9,8 +9,8 @@
 | 7 | Keystatic Admin | `keystatic.config.ts`, `src/middleware.ts` (`@keystatic/astro` auto-injects routes) | Done (`9c9895d`) |
 | 8 | Layout & Chrome Components | `JsonLd.astro`, `EmergencyBar.astro`, `Header.astro`, `Footer.astro`, `BaseLayout.astro` | Done (`5382839`) |
 | 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | Done (`5330bf1`) |
-| 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | Done |
-| 11 | Enquiry & Info Pages | `event-support.astro`, `hospital-and-corporate.astro`, `about.astro`, `contact.astro` | In Progress |
-| 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | To Do |
+| 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | Done (`11dc95b`) |
+| 11 | Enquiry & Info Pages | `event-support.astro`, `hospital-and-corporate.astro`, `about.astro`, `contact.astro` | Done |
+| 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | In Progress |
 | 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | To Do |
 | 14 | Final Verification | Checks, lint, tests, build validation, <= 100 KB gz JS budget, token/a11y audit | To Do |

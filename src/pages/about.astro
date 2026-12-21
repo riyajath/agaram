@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  getAboutContent,
+  getPublicAffiliations,
+  getPublicClaims,
+  getPublicLicences,
+  getSeoMeta,
+  getSiteSettings,
+} from '@/lib/content';
+
+const settings = getSiteSettings();
+const about = getAboutContent();
+const seo = getSeoMeta('about');
+
+const publicClaims = getPublicClaims(settings);
+const publicAffiliations = getPublicAffiliations(settings);
+const publicLicences = getPublicLicences(settings);
+const hasVerifiedTrustSection =
+  publicClaims.length > 0 ||
+  publicAffiliations.length > 0 ||
+  publicLicences.length > 0;
+
+function isUsableValue(value: string | undefined): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && !trimmed.toUpperCase().includes('PLACEHOLDER');
+}
+
+const districts = settings.districtsServed.filter((district) =>
+  isUsableValue(district)
+);
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/about">
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          {about.headline}
+        </h1>
+        <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+          {about.intro}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {about.storyParagraphs.length > 0 && (
+    <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-12">
+      <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-4">
+          {about.storyParagraphs.map((paragraph) => (
+            <p class="break-words text-base leading-relaxed text-ink/90">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {about.commitments.length > 0 && (
+    <section class="w-full border-b border-ink/15 bg-major/10 py-10 text-ink sm:py-14">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+        <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
+          {about.commitmentsHeading}
+        </h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {about.commitments.map((commitment) => (
+            <article class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+              <h3 class="break-words text-lg font-bold text-ink">
+                {commitment.title}
+              </h3>
+              <p class="break-words text-sm leading-relaxed text-ink/85 sm:text-base">
+                {commitment.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {hasVerifiedTrustSection && (
+    <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">
+          Verified Details
+        </h2>
+
+        {publicClaims.length > 0 && (
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {publicClaims.map((claim) => (
+              <div class="flex min-w-0 flex-col gap-1 rounded-lg border border-ink/20 bg-major/15 p-5 text-ink">
+                <p class="break-words text-2xl font-bold tracking-tight text-ink">
+                  {claim.value}
+                </p>
+                <p class="break-words text-sm font-semibold text-ink">
+                  {claim.label}
+                </p>
+                {isUsableValue(claim.asOfMonthYear) && (
+                  <p class="break-words text-xs text-ink/80">
+                    As of {claim.asOfMonthYear}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {publicAffiliations.length > 0 && (
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-ink">Affiliations</h3>
+            <ul class="flex flex-wrap gap-2">
+              {publicAffiliations.map((affiliation) => (
+                <li class="rounded-md border border-ink/20 bg-base px-4 py-2 text-sm font-medium text-ink">
+                  {affiliation.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {publicLicences.length > 0 && (
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-ink">Registrations & Licences</h3>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {publicLicences.map((licence) => (
+                <div class="flex min-w-0 flex-col gap-1 rounded-lg border border-ink/20 bg-base p-5 text-ink">
+                  <p class="break-words text-base font-bold text-ink">
+                    {licence.nameOrNumber}
+                  </p>
+                  <p class="break-words text-sm text-ink/85">
+                    Issuing authority: {licence.issuingAuthority}
+                  </p>
+                  <p class="break-words text-sm text-ink/80">
+                    Valid until: {licence.validUntil}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">
+          Service Coverage
+        </h2>
+        <p class="break-words text-base leading-relaxed text-ink/85">
+          {about.coverageNote}
+        </p>
+      </div>
+
+      {districts.length > 0 && (
+        <ul class="flex flex-wrap gap-2" aria-label="Districts served">
+          {districts.map((district) => (
+            <li class="rounded-full border border-ink/20 bg-major/20 px-4 py-1.5 text-sm font-semibold text-ink">
+              {district}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="w-full bg-major/15 py-10 text-ink sm:py-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+        Explore More
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/services"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          View Services
+        </a>
+        <a
+          href="/fleet"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          View Fleet
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,305 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getHomeContent, getSeoMeta, getSiteSettings } from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+const settings = getSiteSettings();
+const home = getHomeContent();
+const seo = getSeoMeta('contact');
+
+function isUsableValue(value: string | undefined): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && !trimmed.toUpperCase().includes('PLACEHOLDER');
+}
+
+function isValidExternalUrl(value: string | undefined): boolean {
+  if (!isUsableValue(value)) return false;
+  try {
+    const parsed = new URL((value ?? '').trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const trimmedPhone = settings.primaryPhone.trim();
+const hasPhone = isUsableValue(trimmedPhone);
+const telHref = hasPhone ? `tel:${trimmedPhone.replace(/[^\d+]/g, '')}` : '';
+
+const trimmedWa = settings.whatsappNumber.trim();
+const usableWa = isUsableValue(trimmedWa) ? trimmedWa : '';
+const hasWhatsApp = usableWa.length > 0 || hasPhone;
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(
+      usableWa,
+      hasPhone ? trimmedPhone : '',
+      settings.whatsappGreeting
+    )
+  : '';
+
+const trimmedEmail = settings.email.trim();
+const hasEmail = isUsableValue(trimmedEmail);
+const mailtoHref = hasEmail ? `mailto:${trimmedEmail}` : '';
+
+const hasBusinessHours = isUsableValue(settings.businessHoursText);
+
+const addressParts: string[] = [];
+if (isUsableValue(settings.address.street)) {
+  addressParts.push(settings.address.street.trim());
+}
+if (isUsableValue(settings.address.locality)) {
+  addressParts.push(settings.address.locality.trim());
+}
+const cityValue = isUsableValue(settings.address.city)
+  ? settings.address.city.trim()
+  : '';
+if (cityValue.length > 0) {
+  addressParts.push(cityValue);
+}
+const districtValue = isUsableValue(settings.address.district)
+  ? settings.address.district.trim()
+  : '';
+if (
+  districtValue.length > 0 &&
+  districtValue.toLowerCase() !== cityValue.toLowerCase()
+) {
+  addressParts.push(districtValue);
+}
+if (isUsableValue(settings.address.state)) {
+  addressParts.push(settings.address.state.trim());
+}
+if (isUsableValue(settings.address.pinCode)) {
+  addressParts.push(settings.address.pinCode.trim());
+}
+const formattedAddress = addressParts.join(', ');
+
+const mapHref = isValidExternalUrl(settings.mapLink)
+  ? settings.mapLink.trim()
+  : '';
+const gbpHref = isValidExternalUrl(settings.googleBusinessProfileUrl)
+  ? settings.googleBusinessProfileUrl.trim()
+  : '';
+
+const districts = settings.districtsServed.filter((district) =>
+  isUsableValue(district)
+);
+
+const validSocialLinks = settings.socialLinks.filter(
+  (link) => isUsableValue(link.platform) && isValidExternalUrl(link.url)
+);
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/contact">
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Contact Us
+        </h1>
+        <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+          {home.contactSummary}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold text-ink">Primary Phone</h2>
+          {hasPhone ? (
+            <p class="break-words text-base font-medium text-ink">
+              {trimmedPhone}
+            </p>
+          ) : (
+            <p class="text-sm leading-relaxed text-ink/80">
+              Our phone number details are currently being updated. Please check back shortly.
+            </p>
+          )}
+        </div>
+        {hasPhone && (
+          <div>
+            <a
+              href={telHref}
+              data-track="call_click"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Call {trimmedPhone}
+            </a>
+          </div>
+        )}
+      </article>
+
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold text-ink">WhatsApp</h2>
+          {hasWhatsApp ? (
+            <p class="text-sm leading-relaxed text-ink/85">
+              Message our team directly on WhatsApp with pickup details, service category, or event dates.
+            </p>
+          ) : (
+            <p class="text-sm leading-relaxed text-ink/80">
+              Our WhatsApp contact details are currently being updated. Please check back shortly.
+            </p>
+          )}
+        </div>
+        {hasWhatsApp && (
+          <div>
+            <a
+              href={waHref}
+              data-track="whatsapp_click"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        )}
+      </article>
+
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold text-ink">Email</h2>
+          {hasEmail ? (
+            <p class="break-all text-base font-medium text-ink">
+              {trimmedEmail}
+            </p>
+          ) : (
+            <p class="text-sm leading-relaxed text-ink/80">
+              Our email address is currently being updated. Please check back shortly.
+            </p>
+          )}
+        </div>
+        {hasEmail && (
+          <div>
+            <a
+              href={mailtoHref}
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Send an Email
+            </a>
+          </div>
+        )}
+      </article>
+
+      {hasBusinessHours && (
+        <article class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-major/10 p-6 text-ink">
+          <h2 class="text-lg font-bold text-ink">Business Hours</h2>
+          <p class="break-words text-base leading-relaxed text-ink/90">
+            {settings.businessHoursText}
+          </p>
+        </article>
+      )}
+
+      {(formattedAddress.length > 0 || mapHref.length > 0 || gbpHref.length > 0) && (
+        <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink md:col-span-2">
+          <div class="space-y-2">
+            <h2 class="text-lg font-bold text-ink">Address & Location</h2>
+            {formattedAddress.length > 0 && (
+              <p class="break-words text-base leading-relaxed text-ink/90">
+                {formattedAddress}
+              </p>
+            )}
+          </div>
+
+          {(mapHref.length > 0 || gbpHref.length > 0) && (
+            <div class="flex flex-wrap gap-3">
+              {mapHref.length > 0 && (
+                <a
+                  href={mapHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  Open in Google Maps
+                </a>
+              )}
+              {gbpHref.length > 0 && (
+                <a
+                  href={gbpHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  Google Business Profile
+                </a>
+              )}
+            </div>
+          )}
+        </article>
+      )}
+    </div>
+  </section>
+
+  {districts.length > 0 && (
+    <section class="w-full border-t border-ink/15 bg-major/10 py-10 text-ink sm:py-12">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">
+          Districts Served
+        </h2>
+        <ul class="flex flex-wrap gap-2" aria-label="Districts served">
+          {districts.map((district) => (
+            <li class="rounded-full border border-ink/20 bg-base px-4 py-1.5 text-sm font-semibold text-ink">
+              {district}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {validSocialLinks.length > 0 && (
+    <section class="w-full border-t border-ink/15 bg-base py-10 text-ink sm:py-12">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">
+          Connect With Us
+        </h2>
+        <ul class="flex flex-wrap gap-3">
+          {validSocialLinks.map((link) => (
+            <li>
+              <a
+                href={link.url.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                {link.platform}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="w-full border-t border-ink/15 bg-major/15 py-10 text-ink sm:py-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+        Enquiry Forms & Quick Answers
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/event-support"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Event Support Form
+        </a>
+        <a
+          href="/hospital-and-corporate"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Hospital & Corporate Form
+        </a>
+        <a
+          href="/faq"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Frequently Asked Questions
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,197 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HospitalForm from '@/components/HospitalForm.astro';
+import { getHomeContent, getSeoMeta, getSiteSettings } from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+const settings = getSiteSettings();
+const home = getHomeContent();
+const seo = getSeoMeta('hospital-and-corporate');
+
+function isUsableValue(value: string | undefined): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && !trimmed.toUpperCase().includes('PLACEHOLDER');
+}
+
+const trimmedPhone = settings.primaryPhone.trim();
+const hasPhone = isUsableValue(trimmedPhone);
+const telHref = hasPhone ? `tel:${trimmedPhone.replace(/[^\d+]/g, '')}` : '';
+
+const trimmedWa = settings.whatsappNumber.trim();
+const usableWa = isUsableValue(trimmedWa) ? trimmedWa : '';
+const hasWhatsApp = usableWa.length > 0 || hasPhone;
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(
+      usableWa,
+      hasPhone ? trimmedPhone : '',
+      settings.whatsappGreeting
+    )
+  : '';
+
+interface RequirementOverview {
+  title: string;
+  description: string;
+}
+
+const requirementTypes: readonly RequirementOverview[] = [
+  {
+    title: 'One-time transfers',
+    description:
+      'Single inter-hospital movements, specialist referrals, diagnostic trips, or hospital-to-home discharges.',
+  },
+  {
+    title: 'Recurring transfers',
+    description:
+      'Scheduled repeat patient transport for ongoing treatments, clinics, rehabilitation visits, or regular facility transfers.',
+  },
+  {
+    title: 'Contracts',
+    description:
+      'Structured ambulance coverage arrangements for hospitals, nursing homes, factories, and corporate campuses.',
+  },
+  {
+    title: 'Tie-ups or partnerships',
+    description:
+      'Ongoing coordination arrangements with healthcare institutions, event organisers, and workplace safety teams.',
+  },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  pathname="/hospital-and-corporate"
+>
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Hospital & Corporate Support
+        </h1>
+        <p class="break-words text-base leading-relaxed text-ink/85 sm:text-lg">
+          {home.hospitalSummary}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        {hasPhone && (
+          <a
+            href={telHref}
+            data-track="call_click"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {home.primaryCtaLabel}
+          </a>
+        )}
+        {hasWhatsApp && (
+          <a
+            href={waHref}
+            data-track="whatsapp_click"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {home.secondaryCtaLabel}
+          </a>
+        )}
+        {!hasPhone && !hasWhatsApp && (
+          <a
+            href="/contact"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Contact Details
+          </a>
+        )}
+        <a
+          href="#hospital-enquiry-form"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Jump to Enquiry Form
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full border-b border-ink/15 bg-major/10 py-10 text-ink sm:py-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">
+          Requirement Types
+        </h2>
+        <p class="text-base leading-relaxed text-ink/85">
+          Select the coordination model that fits your hospital, clinic, nursing home, or corporate team.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {requirementTypes.map((item) => (
+          <li class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-base p-5 text-ink">
+            <h3 class="break-words text-base font-bold text-ink">
+              {item.title}
+            </h3>
+            <p class="break-words text-sm leading-relaxed text-ink/85">
+              {item.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section
+    id="hospital-enquiry-form"
+    class="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div class="min-w-0 lg:col-span-2">
+        <div class="mb-5 space-y-2">
+          <h2 class="text-2xl font-bold tracking-tight text-ink">
+            Send a Hospital or Corporate Enquiry
+          </h2>
+          <p class="text-sm leading-relaxed text-ink/85 sm:text-base">
+            Fill in your organisation details and requirement type to prepare a ready-to-send WhatsApp message for our coordination team.
+          </p>
+        </div>
+
+        <HospitalForm
+          primaryPhone={settings.primaryPhone}
+          whatsappNumber={settings.whatsappNumber}
+          whatsappGreeting={settings.whatsappGreeting}
+          domain={settings.domain}
+        />
+      </div>
+
+      <aside class="flex min-w-0 flex-col gap-5 rounded-lg border border-ink/20 bg-major/10 p-6 text-ink">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold text-ink">Related Details</h2>
+          <p class="text-sm leading-relaxed text-ink/85">
+            View the available ambulance categories or check our FAQ for common questions about institutional coordination.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <a
+            href="/services"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Explore Ambulance Services
+          </a>
+          <a
+            href="/faq"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Read Frequently Asked Questions
+          </a>
+        </div>
+
+        <div class="border-t border-ink/15 pt-4 text-sm text-ink/85">
+          <p class="font-semibold text-ink">Direct WhatsApp handoff</p>
+          <p class="mt-1 leading-relaxed">
+            Nothing entered in the form is stored on this website. Submitting opens WhatsApp with your structured enquiry ready to send.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
