@@ -1,0 +1,15 @@
+{
+  "name": "Cardiac Ambulance",
+  "anchor": "cardiac",
+  "answerLead": "Cardiac-focused ambulance transport configured for suspected heart emergencies and monitored transfers to cardiac care centres.",
+  "whoItIsFor": "Patients experiencing cardiac symptoms or moving between hospitals for cardiology evaluation, procedures, or post-care recovery.",
+  "whatsIncluded": [
+    "Cardiac monitoring and defibrillation equipment provisions",
+    "Oxygen delivery system and suction apparatus",
+    "Adjustable patient stretcher for stable positioning",
+    "Dedicated power outlets for continuous device operation",
+    "Resuscitation and airway support supplies"
+  ],
+  "howToRequest": "For urgent cardiac cases, call immediately and share the pickup location and destination hospital. For scheduled inter-facility cardiology transfers, coordinate via WhatsApp or the enquiry form.",
+  "ctaTarget": "hospital"
+}

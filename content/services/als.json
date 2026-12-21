@@ -1,0 +1,15 @@
+{
+  "name": "ALS (Advanced Life Support)",
+  "anchor": "als",
+  "answerLead": "Advanced Life Support ambulance transport equipped for higher-acuity emergencies and monitored inter-hospital transfers.",
+  "whoItIsFor": "Patients requiring continuous monitoring and expanded onboard life-support provisions during transit between home and hospital or between medical facilities.",
+  "whatsIncluded": [
+    "Roll-in stretcher with adjustable backrest and securing restraints",
+    "Multiparameter patient monitoring setup",
+    "Oxygen delivery system and suction apparatus",
+    "Emergency airway and resuscitation equipment provisions",
+    "Dedicated mounting space for intravenous fluids"
+  ],
+  "howToRequest": "Call directly for urgent dispatch or message on WhatsApp with patient condition summary, pickup point, and receiving hospital details. Hospitals may also coordinate via the enquiry form.",
+  "ctaTarget": "hospital"
+}

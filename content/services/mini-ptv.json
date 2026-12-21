@@ -1,0 +1,14 @@
+{
+  "name": "Mini-PTV (Patient Transport Vehicle)",
+  "anchor": "mini-ptv",
+  "answerLead": "A compact patient transport vehicle suited for narrow streets, residential lanes, clinic visits, and routine non-emergency transfers.",
+  "whoItIsFor": "Stable patients travelling for follow-up appointments, diagnostics, dialysis, or home discharge where full-size ambulance access is tight.",
+  "whatsIncluded": [
+    "Compact exterior footprint for easier residential access",
+    "Stretcher mounting and seating for an accompanying attendant",
+    "Basic first-aid kit for routine transit needs",
+    "Clean, enclosed patient cabin"
+  ],
+  "howToRequest": "Call, message on WhatsApp, or use the enquiry form with the pickup address, destination clinic or hospital, and scheduled appointment time.",
+  "ctaTarget": "contact"
+}

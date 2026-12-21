@@ -1,0 +1,14 @@
+{
+  "name": "Oxygen Ambulance",
+  "anchor": "oxygen",
+  "answerLead": "Dedicated ambulance transport fitted with continuous oxygen delivery support for patients requiring supplemental oxygen while travelling.",
+  "whoItIsFor": "Patients with respiratory discomfort, post-hospital discharge oxygen requirements, or clinic transfers needing steady oxygen flow en route.",
+  "whatsIncluded": [
+    "Secured medical oxygen cylinders with regulators and flow meters",
+    "Oxygen delivery masks and nasal cannula provisions",
+    "Comfortable stretcher with attendant seating",
+    "Basic pulse and vital-signs checking provisions"
+  ],
+  "howToRequest": "Call directly or send a WhatsApp message stating the oxygen support requirement, pickup address, and destination. Planned transfers can also be requested through the enquiry form.",
+  "ctaTarget": "contact"
+}

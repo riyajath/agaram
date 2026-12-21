@@ -1,0 +1,15 @@
+{
+  "name": "Ventilator / ICU Ambulance",
+  "anchor": "ventilator-icu",
+  "answerLead": "Critical-care ambulance configuration designed to support ventilator-dependent and intensive-care transfers between hospitals.",
+  "whoItIsFor": "Critically ill patients requiring continuous respiratory support and intensive monitoring during local or inter-district transfers.",
+  "whatsIncluded": [
+    "Portable transport ventilator setup",
+    "Multiparameter vital-signs monitor",
+    "High-capacity oxygen supply provisions",
+    "Infusion and syringe pump mounting provisions",
+    "Suction unit and airway management supplies"
+  ],
+  "howToRequest": "Call immediately with the sending and receiving hospital details so equipment requirements can be confirmed before dispatch. Hospitals may also coordinate through WhatsApp or the enquiry form.",
+  "ctaTarget": "hospital"
+}

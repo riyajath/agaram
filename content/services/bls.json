@@ -1,0 +1,14 @@
+{
+  "name": "BLS (Basic Life Support)",
+  "anchor": "bls",
+  "answerLead": "Basic Life Support ambulance transport for non-critical emergencies, routine hospital visits, discharges, and event standby coverage.",
+  "whoItIsFor": "Patients needing safe stretcher transport and basic medical support without intensive cardiac or ventilator intervention.",
+  "whatsIncluded": [
+    "Secured patient stretcher with restraint straps",
+    "Basic first-aid and wound-care supplies",
+    "Vital-signs monitoring provisions",
+    "Oxygen supply provisions for en-route support"
+  ],
+  "howToRequest": "Call directly or send a WhatsApp message with the pickup location, destination, and preferred time. For planned event standby or hospital bookings, submit the enquiry form.",
+  "ctaTarget": "event"
+}

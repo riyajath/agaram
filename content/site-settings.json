@@ -1,0 +1,36 @@
+{
+  "businessName": "Agaram Ambulance",
+  "ownerContact": "Akram",
+  "domain": "agaramambulance.com",
+  "oneLineStatement": "Ambulance transport and event medical support across Southern Tamil Nadu.",
+  "primaryPhone": "PLACEHOLDER",
+  "whatsappNumber": "",
+  "whatsappGreeting": "Hello Agaram Ambulance, I would like to enquire about ambulance transport or event medical support.",
+  "email": "PLACEHOLDER",
+  "address": {
+    "street": "PLACEHOLDER",
+    "locality": "PLACEHOLDER",
+    "city": "Tirunelveli",
+    "district": "Tirunelveli",
+    "state": "Tamil Nadu",
+    "pinCode": "PLACEHOLDER"
+  },
+  "mapLink": "PLACEHOLDER",
+  "businessHoursText": "24 hours a day, 7 days a week",
+  "is24x7": true,
+  "districtsServed": [
+    "Tirunelveli",
+    "Thoothukudi",
+    "Tenkasi",
+    "Kanyakumari",
+    "Virudhunagar",
+    "Madurai"
+  ],
+  "socialLinks": [],
+  "googleBusinessProfileUrl": "",
+  "logo": "content/images/brand/logo.png",
+  "defaultSharingImage": "content/images/brand/og-default.png",
+  "claims": [],
+  "affiliations": [],
+  "licences": []
+}

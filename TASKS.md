@@ -1,0 +1,16 @@
+| # | Chunk | Scope | Status |
+| --- | --- | --- | --- |
+| 1 | Project Scaffolding & Config | `package.json`, `tsconfig.json`, `astro.config.mjs`, `.env.example`, `.gitignore`, `public/robots.txt`, `src/styles/global.css` | Done (`46e43b0`) |
+| 2 | Core & Services Content | `content/site-settings.json`, `content/home.json`, `content/about.json`, 6 `content/services/*.json` | Done |
+| 3 | Collections Content | `content/fleet/*.json`, `content/faq/*.json` (min 12), `content/gallery/*.json`, `content/seo/*.json` | In Progress |
+| 4 | Core Libs & Types | `src/lib/content.ts`, `src/lib/guards.ts`, `src/lib/analytics.ts` | To Do |
+| 5 | WhatsApp & Form Validation | `src/lib/whatsapp.ts`, `src/lib/validation.ts` | To Do |
+| 6 | SEO Builder & Build Guard | `src/lib/seo.ts`, `scripts/validate-content.ts` | To Do |
+| 7 | Keystatic Admin | `keystatic.config.ts`, `src/pages/keystatic/[...params].astro` | To Do |
+| 8 | Layout & Chrome Components | `JsonLd.astro`, `EmergencyBar.astro`, `Header.astro`, `Footer.astro`, `BaseLayout.astro` | To Do |
+| 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | To Do |
+| 10 | Primary Public Pages | `index.astro`, `services.astro`, `fleet.astro`, `gallery.astro` | To Do |
+| 11 | Enquiry & Info Pages | `event-support.astro`, `hospital-and-corporate.astro`, `about.astro`, `contact.astro` | To Do |
+| 12 | Support Pages & Sitemap | `faq.astro`, `privacy.astro`, `404.astro`, `src/pages/sitemap.xml.ts` | To Do |
+| 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | To Do |
+| 14 | Final Verification | Checks, lint, tests, build validation, <= 100 KB gz JS budget, token/a11y audit | To Do |
