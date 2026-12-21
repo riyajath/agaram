@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
 export interface ClaimItem {
   type: 'years_of_service' | 'fleet_size' | 'trips_served' | 'events_served';
   label: string;
@@ -188,25 +185,51 @@ const SERVICE_SLUG_ORDER = [
   'oxygen',
 ] as const;
 
-function resolveContentPath(rootDir: string, ...segments: string[]): string {
-  return path.join(rootDir, 'content', ...segments);
-}
+const CONTENT_PREFIX = '../../content/';
 
-function readJsonFile<T>(filePath: string): T {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw) as T;
-}
+const contentModules = import.meta.glob('../../content/**/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
 
-function listJsonFiles(dirPath: string): string[] {
-  if (!fs.existsSync(dirPath)) {
-    return [];
+function cloneValue<T>(value: T): T {
+  if (typeof structuredClone === 'function') {
+    return structuredClone(value);
   }
+  return JSON.parse(JSON.stringify(value)) as T;
+}
 
-  return fs
-    .readdirSync(dirPath, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
-    .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b));
+function readContentJson<T>(relativePath: string): T {
+  const key = `${CONTENT_PREFIX}${relativePath}`;
+  if (!(key in contentModules)) {
+    throw new Error(`Content file not found: "${relativePath}"`);
+  }
+  return cloneValue(contentModules[key] as T);
+}
+
+function listDirectJsonEntries(
+  subDir: string
+): Array<{ fileName: string; slug: string; data: unknown }> {
+  const prefix = `${CONTENT_PREFIX}${subDir}/`;
+
+  return Object.keys(contentModules)
+    .filter((key) => {
+      if (!key.startsWith(prefix) || !key.endsWith('.json')) {
+        return false;
+      }
+      const remainder = key.slice(prefix.length);
+      return remainder.length > '.json'.length && !remainder.includes('/');
+    })
+    .sort((a, b) => a.localeCompare(b))
+    .map((key) => {
+      const fileName = key.slice(prefix.length);
+      const slug = fileName.slice(0, -'.json'.length);
+      return {
+        fileName,
+        slug,
+        data: contentModules[key],
+      };
+    });
 }
 
 function normalizeDateString(dateValue?: string): string | null {
@@ -248,38 +271,31 @@ function compareGalleryEntries(a: GalleryEntry, b: GalleryEntry): number {
   return a.title.localeCompare(b.title);
 }
 
-export function getSiteSettings(rootDir: string = process.cwd()): SiteSettings {
-  return readJsonFile<SiteSettings>(
-    resolveContentPath(rootDir, 'site-settings.json')
-  );
+export function getSiteSettings(): SiteSettings {
+  return readContentJson<SiteSettings>('site-settings.json');
 }
 
-export function getHomeContent(rootDir: string = process.cwd()): HomeContent {
-  return readJsonFile<HomeContent>(resolveContentPath(rootDir, 'home.json'));
+export function getHomeContent(): HomeContent {
+  return readContentJson<HomeContent>('home.json');
 }
 
-export function getAboutContent(rootDir: string = process.cwd()): AboutContent {
-  return readJsonFile<AboutContent>(resolveContentPath(rootDir, 'about.json'));
+export function getAboutContent(): AboutContent {
+  return readContentJson<AboutContent>('about.json');
 }
 
-export function getServices(rootDir: string = process.cwd()): ServiceItem[] {
+export function getServices(): ServiceItem[] {
   return SERVICE_SLUG_ORDER.map((slug) =>
-    readJsonFile<ServiceItem>(
-      resolveContentPath(rootDir, 'services', `${slug}.json`)
-    )
+    readContentJson<ServiceItem>(`services/${slug}.json`)
   );
 }
 
 export function getFleet(options?: {
   includeHidden?: boolean;
-  rootDir?: string;
 }): FleetVehicle[] {
-  const rootDir = options?.rootDir ?? process.cwd();
   const includeHidden = options?.includeHidden === true;
-  const fleetDir = resolveContentPath(rootDir, 'fleet');
 
-  const vehicles = listJsonFiles(fleetDir).map((fileName) =>
-    readJsonFile<FleetVehicle>(path.join(fleetDir, fileName))
+  const vehicles = listDirectJsonEntries('fleet').map(({ data }) =>
+    cloneValue(data as FleetVehicle)
   );
 
   return vehicles
@@ -294,15 +310,11 @@ export function getFleet(options?: {
 
 export function getGallery(options?: {
   includeHidden?: boolean;
-  rootDir?: string;
 }): GalleryEntry[] {
-  const rootDir = options?.rootDir ?? process.cwd();
   const includeHidden = options?.includeHidden === true;
-  const galleryDir = resolveContentPath(rootDir, 'gallery');
 
-  const entries = listJsonFiles(galleryDir).map((fileName) => {
-    const entry = readJsonFile<GalleryEntry>(path.join(galleryDir, fileName));
-    const slug = path.basename(fileName, '.json');
+  const entries = listDirectJsonEntries('gallery').map(({ slug, data }) => {
+    const entry = cloneValue(data as GalleryEntry);
     return { ...entry, slug };
   });
 
@@ -311,11 +323,9 @@ export function getGallery(options?: {
     .sort(compareGalleryEntries);
 }
 
-export function getFaqs(rootDir: string = process.cwd()): FaqEntry[] {
-  const faqDir = resolveContentPath(rootDir, 'faq');
-
-  return listJsonFiles(faqDir)
-    .map((fileName) => readJsonFile<FaqEntry>(path.join(faqDir, fileName)))
+export function getFaqs(): FaqEntry[] {
+  return listDirectJsonEntries('faq')
+    .map(({ data }) => cloneValue(data as FaqEntry))
     .sort((a, b) => {
       if (a.displayOrder !== b.displayOrder) {
         return a.displayOrder - b.displayOrder;
@@ -324,10 +334,7 @@ export function getFaqs(rootDir: string = process.cwd()): FaqEntry[] {
     });
 }
 
-export function getSeoMeta(
-  pageKey: string,
-  rootDir: string = process.cwd()
-): SeoMeta {
+export function getSeoMeta(pageKey: string): SeoMeta {
   if (
     pageKey.trim().length === 0 ||
     pageKey.includes('..') ||
@@ -337,19 +344,16 @@ export function getSeoMeta(
     throw new Error(`Invalid SEO page key: "${pageKey}"`);
   }
 
-  const seoFilePath = resolveContentPath(rootDir, 'seo', `${pageKey}.json`);
-  if (!fs.existsSync(seoFilePath)) {
+  const key = `${CONTENT_PREFIX}seo/${pageKey}.json`;
+  if (!(key in contentModules)) {
     throw new Error(`SEO metadata not found for page key: "${pageKey}"`);
   }
 
-  return readJsonFile<SeoMeta>(seoFilePath);
+  return cloneValue(contentModules[key] as SeoMeta);
 }
 
-export function getAllSeoKeys(rootDir: string = process.cwd()): string[] {
-  const seoDir = resolveContentPath(rootDir, 'seo');
-  return listJsonFiles(seoDir).map((fileName) =>
-    path.basename(fileName, '.json')
-  );
+export function getAllSeoKeys(): string[] {
+  return listDirectJsonEntries('seo').map(({ slug }) => slug);
 }
 
 export function getPublicClaims(settings: SiteSettings): PublicClaim[] {

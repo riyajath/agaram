@@ -104,7 +104,7 @@ describe('safeJsonLdStringify', () => {
 
 describe('buildLocalBusinessJsonLd', () => {
   it('produces valid schema matching site settings, omits PLACEHOLDER fields, and sets 24x7 hours', () => {
-    const settings = getSiteSettings(ROOT_DIR);
+    const settings = getSiteSettings();
     const jsonLd = buildLocalBusinessJsonLd(settings);
 
     expect(jsonLd['@context']).toBe('https://schema.org');
@@ -148,7 +148,7 @@ describe('buildLocalBusinessJsonLd', () => {
 
 describe('buildFaqPageJsonLd', () => {
   it('contains at least 12 Question entries mirroring every FAQ verbatim', () => {
-    const faqs = getFaqs(ROOT_DIR);
+    const faqs = getFaqs();
     const jsonLd = buildFaqPageJsonLd(faqs);
 
     expect(jsonLd['@context']).toBe('https://schema.org');
@@ -200,7 +200,7 @@ describeBuilt('built output consistency', () => {
       'utf8'
     );
     const visibleText = stripNonVisibleHtml(faqHtml);
-    const faqs = getFaqs(ROOT_DIR);
+    const faqs = getFaqs();
 
     for (const faq of faqs) {
       expect(visibleText).toContain(faq.question.trim());
@@ -217,7 +217,7 @@ describeBuilt('built output consistency', () => {
   });
 
   it('includes all 10 public routes in sitemap.xml and excludes /keystatic and /404', () => {
-    const settings = getSiteSettings(ROOT_DIR);
+    const settings = getSiteSettings();
     const sitemapXml = fs.readFileSync(
       path.join(BUILT_DIST_DIR as string, 'sitemap.xml'),
       'utf8'

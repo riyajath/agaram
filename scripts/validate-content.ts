@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  getSiteSettings,
-  type FleetVehicle,
-  type GalleryEntry,
+import type {
+  FleetVehicle,
+  GalleryEntry,
+  SiteSettings,
 } from '../src/lib/content';
 import {
   findForbiddenLicenceWords,
@@ -80,7 +80,7 @@ function main(): void {
 
   const contentDir = path.join(rootDir, 'content');
   const srcDir = path.join(rootDir, 'src');
-  const settings = getSiteSettings();
+  const settings = readJsonFile<SiteSettings>(path.join(contentDir, 'site-settings.json'));
   const errors: GuardError[] = [];
 
   const allContentJsonPaths = listFilesRecursive(contentDir).filter((filePath) =>
