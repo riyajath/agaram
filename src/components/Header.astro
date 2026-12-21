@@ -1,0 +1,212 @@
+---
+import type { SiteSettings } from '@/lib/content';
+import EmergencyBar from './EmergencyBar.astro';
+
+interface Props {
+  settings: SiteSettings;
+  currentPath: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+const { settings, currentPath } = Astro.props;
+
+const navItems: readonly NavItem[] = [
+  { label: 'Services', href: '/services' },
+  { label: 'Fleet', href: '/fleet' },
+  { label: 'Event Support', href: '/event-support' },
+  { label: 'Hospital & Corporate', href: '/hospital-and-corporate' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+function normalizePath(path: string): string {
+  const withoutQuery = path.split(/[?#]/)[0]?.trim() ?? '/';
+  if (withoutQuery === '' || withoutQuery === '/') return '/';
+  const withLeading = withoutQuery.startsWith('/')
+    ? withoutQuery
+    : `/${withoutQuery}`;
+  return withLeading.replace(/\/+$/, '') || '/';
+}
+
+const activePath = normalizePath(currentPath);
+---
+
+<header class="relative z-40 w-full border-b-2 border-major bg-base text-ink">
+  <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      aria-current={activePath === '/' ? 'page' : undefined}
+      class="inline-flex min-h-[44px] min-w-[44px] max-w-full flex-1 items-center rounded-sm border-l-4 border-accent pl-3 pr-2 text-lg font-bold leading-tight tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:order-1 md:flex-none md:shrink-0 md:text-xl"
+    >
+      <span class="break-words">{settings.businessName}</span>
+    </a>
+
+    <button
+      id="mobile-nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Open navigation menu"
+      class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-ink/25 bg-base text-ink transition-colors hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
+    >
+      <svg
+        data-menu-icon="open"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="h-6 w-6 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+      <svg
+        data-menu-icon="close"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="hidden h-6 w-6 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div class="hidden md:order-2 md:flex md:shrink-0 xl:order-3">
+      <EmergencyBar
+        primaryPhone={settings.primaryPhone}
+        whatsappNumber={settings.whatsappNumber}
+        whatsappGreeting={settings.whatsappGreeting}
+        variant="header"
+      />
+    </div>
+
+    <nav
+      aria-label="Primary navigation"
+      class="hidden md:order-3 md:flex md:w-full md:flex-wrap md:items-center md:gap-1 md:border-t md:border-ink/15 md:pt-2 xl:order-2 xl:w-auto xl:flex-1 xl:justify-center xl:border-t-0 xl:pt-0"
+    >
+      {
+        navItems.map((item) => {
+          const isActive = activePath === normalizePath(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-t-sm px-2.5 py-2 text-sm text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+                isActive
+                  ? 'border-b-2 border-major bg-major/20 font-semibold'
+                  : 'border-b-2 border-base font-medium hover:border-major hover:bg-major/15',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    class="hidden md:hidden relative z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-ink/20 bg-base px-4 pt-2 pb-24"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        navItems.map((item) => {
+          const isActive = activePath === normalizePath(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-[44px] min-w-[44px] w-full items-center rounded-r-md px-3 py-2 text-sm text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
+                  isActive
+                    ? 'border-l-4 border-major bg-major/25 font-semibold'
+                    : 'border-l-4 border-base font-medium hover:border-major hover:bg-major/15',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  function initMobileNav(): void {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+
+    if (!(toggle instanceof HTMLButtonElement) || !(drawer instanceof HTMLElement)) {
+      return;
+    }
+
+    if (toggle.dataset.navBound === 'true') return;
+    toggle.dataset.navBound = 'true';
+
+    const openIcon = toggle.querySelector('[data-menu-icon="open"]');
+    const closeIcon = toggle.querySelector('[data-menu-icon="close"]');
+
+    const setOpen = (isOpen: boolean, restoreFocus: boolean): void => {
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+      );
+      drawer.classList.toggle('hidden', !isOpen);
+      openIcon?.classList.toggle('hidden', isOpen);
+      closeIcon?.classList.toggle('hidden', !isOpen);
+
+      if (!isOpen && restoreFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const currentlyExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyExpanded, false);
+    });
+
+    drawer.addEventListener('click', (event: MouseEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a')) {
+        setOpen(false, false);
+      }
+    });
+
+    document.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, true);
+      }
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 768px)');
+    const handleViewportChange = (event: MediaQueryListEvent): void => {
+      if (event.matches && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, false);
+      }
+    };
+    desktopMedia.addEventListener('change', handleViewportChange);
+  }
+
+  initMobileNav();
+</script>

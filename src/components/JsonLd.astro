@@ -1,0 +1,12 @@
+---
+import { safeJsonLdStringify } from '@/lib/seo';
+
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+const serializedJsonLd = safeJsonLdStringify(data);
+---
+
+<script type="application/ld+json" is:inline set:html={serializedJsonLd}></script>

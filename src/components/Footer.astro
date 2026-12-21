@@ -1,0 +1,297 @@
+---
+import type { SiteSettings } from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+interface FooterLink {
+  label: string;
+  href: string;
+}
+
+const { settings } = Astro.props;
+
+function isValidPublicValue(value: string | undefined | null): value is string {
+  return (
+    typeof value === 'string' &&
+    value.trim().length > 0 &&
+    !value.includes('PLACEHOLDER')
+  );
+}
+
+function isSafeExternalUrl(value: string | undefined | null): value is string {
+  if (!isValidPublicValue(value)) return false;
+  const trimmed = value.trim();
+  return trimmed.startsWith('https://') || trimmed.startsWith('http://');
+}
+
+const hasPhone = isValidPublicValue(settings.primaryPhone);
+const phoneHref = hasPhone
+  ? `tel:${settings.primaryPhone.replace(/[^\d+]/g, '')}`
+  : '';
+
+const targetWhatsAppPhone =
+  settings.whatsappNumber.trim() || settings.primaryPhone.trim();
+const hasWhatsApp = isValidPublicValue(targetWhatsAppPhone);
+const whatsappHref = hasWhatsApp
+  ? buildGreetingUrl(
+      settings.whatsappNumber,
+      settings.primaryPhone,
+      settings.whatsappGreeting
+    )
+  : '';
+
+const hasEmail = isValidPublicValue(settings.email);
+const emailHref = hasEmail ? `mailto:${settings.email.trim()}` : '';
+
+const hasHours = isValidPublicValue(settings.businessHoursText);
+const hasMapLink = isSafeExternalUrl(settings.mapLink);
+const hasGoogleProfile = isSafeExternalUrl(settings.googleBusinessProfileUrl);
+
+const addressParts = [
+  settings.address.street,
+  settings.address.locality,
+  settings.address.city,
+  settings.address.district !== settings.address.city
+    ? settings.address.district
+    : '',
+  settings.address.state,
+  settings.address.pinCode,
+];
+const validAddressLines = addressParts
+  .filter((line): line is string => isValidPublicValue(line))
+  .map((line) => line.trim());
+
+const validDistricts = Array.isArray(settings.districtsServed)
+  ? settings.districtsServed
+      .filter((district): district is string => isValidPublicValue(district))
+      .map((district) => district.trim())
+  : [];
+
+const validSocialLinks = Array.isArray(settings.socialLinks)
+  ? settings.socialLinks.filter(
+      (link) => isValidPublicValue(link.platform) && isSafeExternalUrl(link.url)
+    )
+  : [];
+
+const serviceLinks: readonly FooterLink[] = [
+  { label: 'Services', href: '/services' },
+  { label: 'Fleet', href: '/fleet' },
+  { label: 'Event Support', href: '/event-support' },
+  { label: 'Hospital & Corporate', href: '/hospital-and-corporate' },
+  { label: 'Gallery', href: '/gallery' },
+];
+
+const infoLinks: readonly FooterLink[] = [
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Privacy', href: '/privacy' },
+];
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="w-full border-t-2 border-major bg-base text-ink pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10">
+  <div class="mx-auto w-full max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="min-w-0 space-y-4">
+        <h2 class="border-l-4 border-accent pl-3 text-lg font-bold leading-snug tracking-tight text-ink break-words">
+          {settings.businessName}
+        </h2>
+        {
+          hasHours && (
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-wide text-ink">
+                Hours
+              </p>
+              <p class="text-sm leading-relaxed text-ink break-words">
+                {settings.businessHoursText.trim()}
+              </p>
+            </div>
+          )
+        }
+      </div>
+
+      <nav aria-label="Services navigation" class="min-w-0 space-y-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wide text-ink">
+          Services
+        </h2>
+        <ul class="flex flex-col">
+          {
+            serviceLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="min-w-0 space-y-6">
+        <nav aria-label="Information navigation" class="space-y-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-ink">
+            Information
+          </h2>
+          <ul class="flex flex-col">
+            {
+              infoLinks.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        {
+          validSocialLinks.length > 0 && (
+            <div class="space-y-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wide text-ink">
+                Social
+              </h2>
+              <ul class="flex flex-wrap gap-2">
+                {validSocialLinks.map((social) => (
+                  <li>
+                    <a
+                      href={social.url.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      {social.platform.trim()}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="min-w-0 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wide text-ink">
+          Contact
+        </h2>
+        <ul class="flex flex-col">
+          {
+            hasPhone && (
+              <li>
+                <a
+                  href={phoneHref}
+                  data-track="call_click"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink break-all"
+                >
+                  {settings.primaryPhone.trim()}
+                </a>
+              </li>
+            )
+          }
+          {
+            hasWhatsApp && (
+              <li>
+                <a
+                  href={whatsappHref}
+                  data-track="whatsapp_click"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-semibold text-ink underline decoration-major decoration-2 underline-offset-4 hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            )
+          }
+          {
+            hasEmail && (
+              <li>
+                <a
+                  href={emailHref}
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-medium text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink break-all"
+                >
+                  {settings.email.trim()}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+
+        {
+          validAddressLines.length > 0 && (
+            <address class="not-italic text-sm leading-relaxed text-ink break-words">
+              {validAddressLines.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </address>
+          )
+        }
+
+        {
+          (hasMapLink || hasGoogleProfile) && (
+            <ul class="flex flex-col">
+              {hasMapLink && (
+                <li>
+                  <a
+                    href={settings.mapLink.trim()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-medium text-ink underline underline-offset-4 hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    View on map
+                  </a>
+                </li>
+              )}
+              {hasGoogleProfile && (
+                <li>
+                  <a
+                    href={settings.googleBusinessProfileUrl.trim()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm text-sm font-medium text-ink underline underline-offset-4 hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    Google Business Profile
+                  </a>
+                </li>
+              )}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      validDistricts.length > 0 && (
+        <div class="mt-10 border-t border-ink/20 pt-6">
+          <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink">
+            Districts Served
+          </h2>
+          <ul class="flex flex-wrap gap-2">
+            {validDistricts.map((district) => (
+              <li class="rounded-sm border border-ink/20 bg-major/15 px-2.5 py-1 text-xs font-medium text-ink">
+                {district}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="mt-8 border-t border-ink/20 pt-6">
+      <p class="text-sm text-ink break-words">
+        &copy; {currentYear} {settings.businessName}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import { getSiteSettings } from '@/lib/content';
+import {
+  buildLocalBusinessJsonLd,
+  buildOpenGraphMeta,
+  getRobotsContent,
+  isProductionEnv,
+} from '@/lib/seo';
+import JsonLd from '@/components/JsonLd.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import EmergencyBar from '@/components/EmergencyBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  forceNoIndex?: boolean;
+  imagePath?: string;
+  extraJsonLd?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  pathname,
+  forceNoIndex = false,
+  imagePath,
+  extraJsonLd = [],
+} = Astro.props;
+
+const settings = getSiteSettings();
+const deployEnv =
+  import.meta.env.DEPLOY_ENV ?? process.env.DEPLOY_ENV ?? 'development';
+const isProd = isProductionEnv(deployEnv);
+const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
+
+const robotsContent = getRobotsContent({ deployEnv, forceNoIndex });
+const og = buildOpenGraphMeta({
+  settings,
+  title,
+  description,
+  pathname,
+  imagePath,
+});
+
+const hasOgImage =
+  typeof og.image === 'string' &&
+  og.image.trim().length > 0 &&
+  !og.image.includes('PLACEHOLDER');
+
+const localBusinessJsonLd = buildLocalBusinessJsonLd(settings);
+---
+
+<!doctype html>
+<html lang="en-IN" class="overflow-x-clip bg-base text-ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={og.url} />
+    <meta property="og:title" content={og.title} />
+    <meta property="og:description" content={og.description} />
+    <meta property="og:url" content={og.url} />
+    <meta property="og:type" content={og.type} />
+    <meta property="og:site_name" content={og.siteName} />
+    <meta property="og:locale" content={og.locale} />
+    {hasOgImage && <meta property="og:image" content={og.image} />}
+    <JsonLd data={localBusinessJsonLd} />
+    {extraJsonLd.map((schema) => <JsonLd data={schema} />)}
+    {
+      isProd && umamiId.length > 0 && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiId}
+        ></script>
+      )
+    }
+  </head>
+  <body class="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-base text-ink antialiased">
+    <a
+      href="#main-content"
+      class="skip-link min-h-[44px] min-w-[44px] bg-accent text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      Skip to main content
+    </a>
+
+    <Header settings={settings} currentPath={pathname} />
+
+    <main id="main-content" tabindex="-1" class="w-full min-w-0 flex-1 focus:outline-none">
+      <slot />
+    </main>
+
+    <Footer settings={settings} />
+
+    <EmergencyBar
+      primaryPhone={settings.primaryPhone}
+      whatsappNumber={settings.whatsappNumber}
+      whatsappGreeting={settings.whatsappGreeting}
+      variant="mobile-bar"
+    />
+
+    <script>
+      import { trackEvent } from '@/lib/analytics';
+
+      function initTrackDelegation(): void {
+        if (document.documentElement.dataset.trackDelegated === 'true') return;
+        document.documentElement.dataset.trackDelegated = 'true';
+
+        document.addEventListener('click', (event: MouseEvent) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const tracked = target.closest('[data-track]');
+          if (!(tracked instanceof HTMLElement)) return;
+
+          const eventName = tracked.dataset.track;
+          if (eventName === 'call_click' || eventName === 'whatsapp_click') {
+            trackEvent(eventName);
+          }
+        });
+      }
+
+      initTrackDelegation();
+    </script>
+  </body>
+</html>
