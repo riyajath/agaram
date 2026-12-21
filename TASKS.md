@@ -3,9 +3,9 @@
 | 1 | Project Scaffolding & Config | `package.json`, `tsconfig.json`, `astro.config.mjs`, `.env.example`, `.gitignore`, `public/robots.txt`, `src/styles/global.css` | Done (`46e43b0`) |
 | 2 | Core & Services Content | `content/site-settings.json`, `content/home.json`, `content/about.json`, 6 `content/services/*.json` | Done (`41511f5`) |
 | 3 | Collections Content | `content/fleet/*.json`, `content/faq/*.json` (min 12), `content/gallery/*.json`, `content/seo/*.json` | Done (`67df71b`) |
-| 4 | Core Libs & Types | `src/lib/content.ts`, `src/lib/guards.ts`, `src/lib/analytics.ts` | Done |
-| 5 | WhatsApp & Form Validation | `src/lib/whatsapp.ts`, `src/lib/validation.ts` | In Progress |
-| 6 | SEO Builder & Build Guard | `src/lib/seo.ts`, `scripts/validate-content.ts` | To Do |
+| 4 | Core Libs & Types | `src/lib/content.ts`, `src/lib/guards.ts`, `src/lib/analytics.ts` | Done (`5187bcc`) |
+| 5 | WhatsApp & Form Validation | `src/lib/whatsapp.ts`, `src/lib/validation.ts` | Done |
+| 6 | SEO Builder & Build Guard | `src/lib/seo.ts`, `scripts/validate-content.ts` | In Progress |
 | 7 | Keystatic Admin | `keystatic.config.ts`, `src/pages/keystatic/[...params].astro` | To Do |
 | 8 | Layout & Chrome Components | `JsonLd.astro`, `EmergencyBar.astro`, `Header.astro`, `Footer.astro`, `BaseLayout.astro` | To Do |
 | 9 | Interactive UI Components | `Lightbox.astro`, `GalleryGrid.astro`, `EventForm.astro`, `HospitalForm.astro` | To Do |
