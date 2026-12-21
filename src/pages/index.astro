@@ -1,0 +1,452 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  getFleet,
+  getGallery,
+  getHomeContent,
+  getPublicAffiliations,
+  getPublicClaims,
+  getPublicLicences,
+  getSeoMeta,
+  getServices,
+  getSiteSettings,
+  resolvePhotoAlt,
+} from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+const settings = getSiteSettings();
+const home = getHomeContent();
+const services = getServices();
+const fleet = getFleet();
+const gallery = getGallery();
+const seo = getSeoMeta('home');
+
+const publicClaims = getPublicClaims(settings);
+const publicAffiliations = getPublicAffiliations(settings);
+const publicLicences = getPublicLicences(settings);
+const hasTrustStrip =
+  publicClaims.length > 0 ||
+  publicAffiliations.length > 0 ||
+  publicLicences.length > 0;
+
+const trimmedPhone = settings.primaryPhone.trim();
+const hasPhone =
+  trimmedPhone.length > 0 && !trimmedPhone.toUpperCase().includes('PLACEHOLDER');
+const telHref = hasPhone
+  ? `tel:${trimmedPhone.replace(/[^\d+]/g, '')}`
+  : '/contact';
+
+const trimmedWa = settings.whatsappNumber.trim();
+const usableWa =
+  trimmedWa.length > 0 && !trimmedWa.toUpperCase().includes('PLACEHOLDER')
+    ? trimmedWa
+    : '';
+const hasWhatsApp = usableWa.length > 0 || hasPhone;
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(
+      usableWa,
+      hasPhone ? trimmedPhone : '',
+      settings.whatsappGreeting
+    )
+  : '/contact';
+
+const fleetPreview = fleet.slice(0, 3);
+const galleryPreview = gallery.slice(0, 3);
+
+function normalizePhotoSrc(src: string): string {
+  const trimmed = src.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://')
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/">
+  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <h1 class="break-words text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {home.heroHeadline}
+        </h1>
+        <p class="break-words text-lg leading-relaxed text-ink/90 sm:text-xl">
+          {home.heroSubheadline}
+        </p>
+        <p class="break-words text-base text-ink/85">
+          {settings.oneLineStatement}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={telHref}
+          data-track="call_click"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {home.primaryCtaLabel}
+        </a>
+        <a
+          href={waHref}
+          data-track="whatsapp_click"
+          target={hasWhatsApp ? '_blank' : undefined}
+          rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {home.secondaryCtaLabel}
+        </a>
+      </div>
+
+      {settings.businessHoursText && (
+        <p class="text-sm font-medium text-ink/80">
+          {settings.businessHoursText}
+        </p>
+      )}
+    </div>
+  </section>
+
+  {hasTrustStrip && (
+    <section
+      aria-label="Verified credentials and service highlights"
+      class="w-full border-b border-ink/15 bg-major/15 py-8 text-ink"
+    >
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+        {publicClaims.length > 0 && (
+          <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {publicClaims.map((claim) => (
+              <div class="min-w-0 rounded-lg border border-ink/20 bg-base p-4">
+                <dt class="text-sm font-medium text-ink/80">{claim.label}</dt>
+                <dd class="mt-1 break-words text-2xl font-bold text-ink">
+                  {claim.value}
+                </dd>
+                {claim.asOfMonthYear && (
+                  <p class="mt-1 text-xs text-ink/75">
+                    As of {claim.asOfMonthYear}
+                  </p>
+                )}
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {publicAffiliations.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-ink">Affiliations:</span>
+            {publicAffiliations.map((affiliation) => (
+              <span class="rounded-full border border-ink/20 bg-base px-3 py-1 text-sm font-medium text-ink">
+                {affiliation.name}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {publicLicences.length > 0 && (
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {publicLicences.map((licence) => (
+              <div class="min-w-0 rounded-md border border-ink/20 bg-base p-3 text-sm text-ink">
+                <p class="break-words font-semibold text-ink">
+                  {licence.nameOrNumber}
+                </p>
+                <p class="mt-0.5 break-words text-xs text-ink/80">
+                  {licence.issuingAuthority}
+                </p>
+                {licence.validUntil && (
+                  <p class="mt-0.5 text-xs text-ink/75">
+                    Valid until {licence.validUntil}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          {home.servicesHeading}
+        </h2>
+        <p class="text-base text-ink/85">{home.servicesIntro}</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => (
+          <a
+            href={`/services#${service.anchor}`}
+            class="group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            <div class="space-y-2">
+              <h3 class="break-words text-lg font-semibold text-ink">
+                {service.name}
+              </h3>
+              <p class="break-words text-sm leading-relaxed text-ink/85">
+                {service.answerLead}
+              </p>
+            </div>
+            <span class="text-sm font-semibold text-ink underline underline-offset-4">
+              View service details
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full border-b border-ink/15 bg-major/10 py-12 text-ink sm:py-16">
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-base p-6">
+        <div class="space-y-3">
+          <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
+            {home.eventSupportHeading}
+          </h2>
+          <p class="break-words text-base leading-relaxed text-ink/85">
+            {home.eventSupportSummary}
+          </p>
+        </div>
+        <div>
+          <a
+            href="/event-support"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {home.eventSupportCtaLabel}
+          </a>
+        </div>
+      </article>
+
+      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-base p-6">
+        <div class="space-y-3">
+          <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
+            {home.hospitalHeading}
+          </h2>
+          <p class="break-words text-base leading-relaxed text-ink/85">
+            {home.hospitalSummary}
+          </p>
+        </div>
+        <div>
+          <a
+            href="/hospital-and-corporate"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {home.hospitalCtaLabel}
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {home.fleetHeading}
+          </h2>
+          <p class="text-base text-ink/85">{home.fleetIntro}</p>
+        </div>
+        <a
+          href="/fleet"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          View full fleet
+        </a>
+      </div>
+
+      {fleetPreview.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {fleetPreview.map((vehicle) => {
+            const firstPhoto = vehicle.photos[0];
+            const photoSrc = firstPhoto ? normalizePhotoSrc(firstPhoto.src) : '';
+            const photoAlt = firstPhoto
+              ? resolvePhotoAlt(firstPhoto, vehicle.displayName)
+              : vehicle.displayName;
+
+            return (
+              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink">
+                {photoSrc && (
+                  <img
+                    src={photoSrc}
+                    alt={photoAlt}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                )}
+                <div class="flex flex-1 flex-col gap-2 p-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <h3 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">
+                      {vehicle.displayName}
+                    </h3>
+                    <span class="shrink-0 rounded-full bg-major/25 px-2.5 py-1 text-xs font-semibold text-ink">
+                      {vehicle.vehicleTypeLabel}
+                    </span>
+                  </div>
+                  {vehicle.equipmentList.length > 0 && (
+                    <p class="break-words text-sm text-ink/80">
+                      {vehicle.equipmentList.slice(0, 3).join(' · ')}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <a
+          href="/fleet"
+          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-major/10 p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <div class="space-y-1">
+            <p class="text-base font-semibold text-ink">Explore our fleet</p>
+            <p class="text-sm text-ink/80">
+              See ambulance configurations and onboard equipment details on our fleet page.
+            </p>
+          </div>
+          <span class="text-sm font-semibold text-ink underline underline-offset-4">
+            Go to fleet
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="w-full border-b border-ink/15 bg-major/10 py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {home.galleryHeading}
+          </h2>
+          <p class="text-base text-ink/85">{home.galleryIntro}</p>
+        </div>
+        <a
+          href="/gallery"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          View gallery
+        </a>
+      </div>
+
+      {galleryPreview.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {galleryPreview.map((entry) => {
+            const firstPhoto = entry.photos[0];
+            const photoSrc = firstPhoto ? normalizePhotoSrc(firstPhoto.src) : '';
+            const photoAlt = firstPhoto
+              ? resolvePhotoAlt(firstPhoto, entry.title)
+              : entry.title;
+
+            return (
+              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink">
+                {photoSrc && (
+                  <img
+                    src={photoSrc}
+                    alt={photoAlt}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                )}
+                <div class="flex flex-1 flex-col gap-2 p-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <h3 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">
+                      {entry.title}
+                    </h3>
+                    {entry.eventType && (
+                      <span class="shrink-0 rounded-full bg-major/25 px-2.5 py-1 text-xs font-semibold text-ink">
+                        {entry.eventType}
+                      </span>
+                    )}
+                  </div>
+                  {(entry.eventDate || entry.location) && (
+                    <p class="break-words text-xs text-ink/80">
+                      {[entry.eventDate, entry.location].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <a
+          href="/gallery"
+          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <div class="space-y-1">
+            <p class="text-base font-semibold text-ink">Visit the gallery</p>
+            <p class="text-sm text-ink/80">
+              Browse event coverage and standby medical support photos on our gallery page.
+            </p>
+          </div>
+          <span class="text-sm font-semibold text-ink underline underline-offset-4">
+            Go to gallery
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          {home.coverageHeading}
+        </h2>
+        <p class="text-base text-ink/85">{home.coverageIntro}</p>
+      </div>
+
+      {settings.districtsServed.length > 0 && (
+        <ul class="flex flex-wrap gap-2.5">
+          {settings.districtsServed.map((district) => (
+            <li class="rounded-md border border-ink/20 bg-major/15 px-3.5 py-2 text-sm font-medium text-ink">
+              {district}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="w-full bg-major/20 py-12 text-ink sm:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          {home.contactHeading}
+        </h2>
+        <p class="text-base text-ink/85">{home.contactSummary}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={telHref}
+          data-track="call_click"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {home.primaryCtaLabel}
+        </a>
+        <a
+          href={waHref}
+          data-track="whatsapp_click"
+          target={hasWhatsApp ? '_blank' : undefined}
+          rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {home.secondaryCtaLabel}
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-6 py-3 text-base font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          Contact details
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

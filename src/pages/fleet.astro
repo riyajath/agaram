@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import {
+  getFleet,
+  getSeoMeta,
+  getSiteSettings,
+  resolvePhotoAlt,
+} from '@/lib/content';
+import { buildGreetingUrl } from '@/lib/whatsapp';
+
+const settings = getSiteSettings();
+const fleet = getFleet();
+const seo = getSeoMeta('fleet');
+
+const trimmedPhone = settings.primaryPhone.trim();
+const hasPhone =
+  trimmedPhone.length > 0 && !trimmedPhone.toUpperCase().includes('PLACEHOLDER');
+const telHref = hasPhone
+  ? `tel:${trimmedPhone.replace(/[^\d+]/g, '')}`
+  : '/contact';
+
+const trimmedWa = settings.whatsappNumber.trim();
+const usableWa =
+  trimmedWa.length > 0 && !trimmedWa.toUpperCase().includes('PLACEHOLDER')
+    ? trimmedWa
+    : '';
+const hasWhatsApp = usableWa.length > 0 || hasPhone;
+const waHref = hasWhatsApp
+  ? buildGreetingUrl(
+      usableWa,
+      hasPhone ? trimmedPhone : '',
+      settings.whatsappGreeting
+    )
+  : '/contact';
+
+function normalizePhotoSrc(src: string): string {
+  const trimmed = src.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://')
+  ) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/fleet">
+  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Our Fleet
+      </h1>
+      <p class="max-w-3xl text-base leading-relaxed text-ink/85 sm:text-lg">
+        Dedicated ambulance configurations equipped for emergency transfers, critical care, and standby medical coverage.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    {fleet.length === 0 ? (
+      <div class="rounded-lg border border-ink/20 bg-base p-6 text-ink sm:p-8">
+        <div class="max-w-2xl space-y-3">
+          <h2 class="text-xl font-bold text-ink">
+            Fleet details are being prepared
+          </h2>
+          <p class="text-base leading-relaxed text-ink/85">
+            Vehicle photos and equipment listings are currently being updated. Reach our dispatch team directly for current ambulance availability or browse our services.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={telHref}
+            data-track="call_click"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Call dispatch
+          </a>
+          <a
+            href={waHref}
+            data-track="whatsapp_click"
+            target={hasWhatsApp ? '_blank' : undefined}
+            rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            Message on WhatsApp
+          </a>
+          <a
+            href="/services"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            View services
+          </a>
+        </div>
+      </div>
+    ) : (
+      <div class="flex flex-col gap-8">
+        {fleet.map((vehicle, vehicleIndex) => {
+          const groupId = `fleet-vehicle-${vehicleIndex}`;
+          const normalizedPhotos = vehicle.photos
+            .map((photo) => ({
+              src: normalizePhotoSrc(photo.src),
+              alt: resolvePhotoAlt(photo, vehicle.displayName),
+            }))
+            .filter((photo) => photo.src.length > 0);
+
+          return (
+            <article class="rounded-lg border border-ink/20 bg-base p-6 text-ink sm:p-8">
+              <div class="flex flex-col gap-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
+                  <h2 class="min-w-0 flex-1 break-words text-2xl font-bold tracking-tight text-ink">
+                    {vehicle.displayName}
+                  </h2>
+                  <span class="shrink-0 rounded-full bg-major/25 px-3 py-1 text-xs font-semibold text-ink sm:text-sm">
+                    {vehicle.vehicleTypeLabel}
+                  </span>
+                </div>
+
+                {normalizedPhotos.length > 0 && (
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {normalizedPhotos.map((photo) => (
+                      <button
+                        type="button"
+                        data-lightbox-trigger
+                        data-lightbox-group={groupId}
+                        data-lightbox-src={photo.src}
+                        data-lightbox-alt={photo.alt}
+                        data-lightbox-caption={vehicle.displayName}
+                        class="group block min-h-[44px] min-w-[44px] w-full overflow-hidden rounded-md border border-ink/20 bg-ink/5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          class="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 group-hover:scale-[1.02]"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {vehicle.equipmentList.length > 0 && (
+                  <div class="space-y-2">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-ink/80">
+                      Onboard equipment
+                    </h3>
+                    <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {vehicle.equipmentList.map((item) => (
+                        <li class="break-words rounded-md border border-ink/15 bg-major/10 px-3 py-2 text-sm text-ink">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {vehicle.notes && (
+                  <p class="break-words text-sm leading-relaxed text-ink/85 sm:text-base">
+                    {vehicle.notes}
+                  </p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </section>
+
+  <Lightbox />
+</BaseLayout>
