@@ -3,12 +3,12 @@
 :root {
   --bg-base: #f2f2f2;
   --text-main: #161616;
-  --brand-major: #52C8FF;
-  --brand-accent: #ffa62b;
+  --brand-major: #c1272d;
+  --brand-accent: #161616;
 }
 
 @theme inline {
-  --color-base: var(--bg-base);
+  --color-surface: var(--bg-base);
   --color-ink: var(--text-main);
   --color-major: var(--brand-major);
   --color-accent: var(--brand-accent);
@@ -77,7 +77,7 @@ body {
   align-items: center;
   justify-content: center;
   background-color: var(--brand-accent);
-  color: var(--text-main);
+  color: var(--bg-base);
   font-weight: 600;
   text-decoration: none;
 }

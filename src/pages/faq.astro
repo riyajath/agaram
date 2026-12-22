@@ -47,7 +47,7 @@ const groupedFaqs: FaqGroup[] = CATEGORY_ORDER.map((category) => ({
   pathname="/faq"
   extraJsonLd={[faqJsonLd]}
 >
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -104,7 +104,7 @@ const groupedFaqs: FaqGroup[] = CATEGORY_ORDER.map((category) => ({
                 faq.relatedLink.label.trim().length > 0;
 
               return (
-                <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+                <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
                   <div class="space-y-3">
                     <h3 class="break-words text-lg font-bold leading-snug text-ink">
                       {faq.question}
@@ -123,7 +123,7 @@ const groupedFaqs: FaqGroup[] = CATEGORY_ORDER.map((category) => ({
                     <div class="pt-1">
                       <a
                         href={faq.relatedLink.href}
-                        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                       >
                         {faq.relatedLink.label}
                       </a>
@@ -151,19 +151,19 @@ const groupedFaqs: FaqGroup[] = CATEGORY_ORDER.map((category) => ({
       <div class="flex flex-wrap gap-3">
         <a
           href="/contact"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           Contact Us
         </a>
         <a
           href="/event-support"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Event Support
         </a>
         <a
           href="/hospital-and-corporate"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Hospital & Corporate
         </a>

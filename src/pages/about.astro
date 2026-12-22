@@ -33,7 +33,7 @@ const districts = settings.districtsServed.filter((district) =>
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/about">
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -47,7 +47,7 @@ const districts = settings.districtsServed.filter((district) =>
   </section>
 
   {about.storyParagraphs.length > 0 && (
-    <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-12">
+    <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-12">
       <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-4">
           {about.storyParagraphs.map((paragraph) => (
@@ -69,7 +69,7 @@ const districts = settings.districtsServed.filter((district) =>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {about.commitments.map((commitment) => (
-            <article class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+            <article class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
               <h3 class="break-words text-lg font-bold text-ink">
                 {commitment.title}
               </h3>
@@ -84,7 +84,7 @@ const districts = settings.districtsServed.filter((district) =>
   )}
 
   {hasVerifiedTrustSection && (
-    <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+    <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
       <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl font-bold tracking-tight text-ink">
           Verified Details
@@ -115,7 +115,7 @@ const districts = settings.districtsServed.filter((district) =>
             <h3 class="text-lg font-bold text-ink">Affiliations</h3>
             <ul class="flex flex-wrap gap-2">
               {publicAffiliations.map((affiliation) => (
-                <li class="rounded-md border border-ink/20 bg-base px-4 py-2 text-sm font-medium text-ink">
+                <li class="rounded-md border border-ink/20 bg-surface px-4 py-2 text-sm font-medium text-ink">
                   {affiliation.name}
                 </li>
               ))}
@@ -128,7 +128,7 @@ const districts = settings.districtsServed.filter((district) =>
             <h3 class="text-lg font-bold text-ink">Registrations & Licences</h3>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {publicLicences.map((licence) => (
-                <div class="flex min-w-0 flex-col gap-1 rounded-lg border border-ink/20 bg-base p-5 text-ink">
+                <div class="flex min-w-0 flex-col gap-1 rounded-lg border border-ink/20 bg-surface p-5 text-ink">
                   <p class="break-words text-base font-bold text-ink">
                     {licence.nameOrNumber}
                   </p>
@@ -147,7 +147,7 @@ const districts = settings.districtsServed.filter((district) =>
     </section>
   )}
 
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl font-bold tracking-tight text-ink">
@@ -178,19 +178,19 @@ const districts = settings.districtsServed.filter((district) =>
       <div class="flex flex-wrap gap-3">
         <a
           href="/services"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           View Services
         </a>
         <a
           href="/fleet"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           View Fleet
         </a>
         <a
           href="/contact"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Contact Us
         </a>

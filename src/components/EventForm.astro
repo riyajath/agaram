@@ -26,7 +26,7 @@ const waHref = hasWhatsApp
 ---
 
 <div
-  class="w-full max-w-full min-w-0 rounded-lg border border-ink/20 bg-base p-4 text-ink sm:p-6"
+  class="w-full max-w-full min-w-0 rounded-lg border border-ink/20 bg-surface p-4 text-ink sm:p-6"
   data-event-form-wrapper
   data-primary-phone={primaryPhone}
   data-whatsapp-number={whatsappNumber}
@@ -44,11 +44,11 @@ const waHref = hasWhatsApp
           type="text"
           required
           autocomplete="name"
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-name-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -62,11 +62,11 @@ const waHref = hasWhatsApp
           type="tel"
           required
           autocomplete="tel"
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-phone-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -83,11 +83,11 @@ const waHref = hasWhatsApp
           type="text"
           required
           autocomplete="organization"
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-organisation-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -99,14 +99,14 @@ const waHref = hasWhatsApp
           id="event-form-eventType"
           name="eventType"
           required
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <option value="">Select event type</option>
           {EVENT_TYPES.map((type) => <option value={type}>{type}</option>)}
         </select>
         <p
           id="event-form-eventType-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -119,11 +119,11 @@ const waHref = hasWhatsApp
           name="eventDate"
           type="date"
           required
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-eventDate-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -136,11 +136,11 @@ const waHref = hasWhatsApp
           name="venue"
           type="text"
           required
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-venue-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -159,11 +159,11 @@ const waHref = hasWhatsApp
           max="1000000"
           step="1"
           inputmode="numeric"
-          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         />
         <p
           id="event-form-expectedCrowd-error"
-          class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+          class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
         ></p>
       </div>
 
@@ -179,11 +179,11 @@ const waHref = hasWhatsApp
             id="event-form-startTime"
             name="startTime"
             type="time"
-            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
           <p
             id="event-form-startTime-error"
-            class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+            class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
           ></p>
         </div>
 
@@ -198,11 +198,11 @@ const waHref = hasWhatsApp
             id="event-form-endTime"
             name="endTime"
             type="time"
-            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
           <p
             id="event-form-endTime-error"
-            class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+            class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
           ></p>
         </div>
       </div>
@@ -220,11 +220,11 @@ const waHref = hasWhatsApp
         name="supportNeeded"
         rows="3"
         maxlength="120"
-        class="min-h-[44px] w-full rounded-md border border-ink/30 bg-base px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="min-h-[44px] w-full rounded-md border border-ink/30 bg-surface px-3 py-2 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       ></textarea>
       <p
         id="event-form-supportNeeded-error"
-        class="hidden border-l-2 border-accent pl-2 text-sm font-medium text-ink"
+        class="hidden border-l-2 border-major pl-2 text-sm font-medium text-ink"
       ></p>
     </div>
 
@@ -244,7 +244,7 @@ const waHref = hasWhatsApp
       <button
         id="event-form-submit"
         type="submit"
-        class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-6 py-2.5 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-6 py-2.5 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
       >
         Send via WhatsApp
       </button>
@@ -271,7 +271,7 @@ const waHref = hasWhatsApp
         href="#"
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-4 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:border-major focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-surface px-4 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:border-major focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         Open WhatsApp directly
       </a>
@@ -288,7 +288,7 @@ const waHref = hasWhatsApp
           {telHref && (
             <a
               href={telHref}
-              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-4 py-2 font-semibold text-ink underline underline-offset-4"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/30 bg-surface px-4 py-2 font-semibold text-ink underline underline-offset-4"
             >
               Call {primaryPhone}
             </a>
@@ -298,7 +298,7 @@ const waHref = hasWhatsApp
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-4 py-2 font-semibold text-ink"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-4 py-2 font-semibold text-surface"
             >
               Message on WhatsApp
             </a>
@@ -422,7 +422,7 @@ const waHref = hasWhatsApp
         if (control) {
           control.setAttribute('aria-invalid', 'true');
           control.setAttribute('aria-describedby', errorId);
-          control.classList.add('border-accent');
+          control.classList.add('border-major');
         }
         if (errorEl) {
           errorEl.textContent = message;
@@ -432,7 +432,7 @@ const waHref = hasWhatsApp
         if (control) {
           control.removeAttribute('aria-invalid');
           control.removeAttribute('aria-describedby');
-          control.classList.remove('border-accent');
+          control.classList.remove('border-major');
         }
         if (errorEl) {
           errorEl.textContent = '';

@@ -68,7 +68,7 @@ const supportedEventCategories: readonly EventCategory[] = [
   description={seo.description}
   pathname="/event-support"
 >
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -84,7 +84,7 @@ const supportedEventCategories: readonly EventCategory[] = [
           <a
             href={telHref}
             data-track="call_click"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
           >
             {home.primaryCtaLabel}
           </a>
@@ -95,7 +95,7 @@ const supportedEventCategories: readonly EventCategory[] = [
             data-track="whatsapp_click"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             {home.secondaryCtaLabel}
           </a>
@@ -103,14 +103,14 @@ const supportedEventCategories: readonly EventCategory[] = [
         {!hasPhone && !hasWhatsApp && (
           <a
             href="/contact"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
           >
             Contact Details
           </a>
         )}
         <a
           href="#event-enquiry-form"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Jump to Enquiry Form
         </a>
@@ -131,7 +131,7 @@ const supportedEventCategories: readonly EventCategory[] = [
 
       <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {supportedEventCategories.map((category) => (
-          <li class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-base p-5 text-ink">
+          <li class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-surface p-5 text-ink">
             <h3 class="break-words text-base font-bold text-ink">
               {category.title}
             </h3>
@@ -178,13 +178,13 @@ const supportedEventCategories: readonly EventCategory[] = [
         <div class="flex flex-col gap-3">
           <a
             href="/services"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Explore Ambulance Services
           </a>
           <a
             href="/faq"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Read Frequently Asked Questions
           </a>

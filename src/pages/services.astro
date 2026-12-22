@@ -30,7 +30,7 @@ function resolveServiceCta(target: ServiceCtaTarget): {
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/services">
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -47,7 +47,7 @@ function resolveServiceCta(target: ServiceCtaTarget): {
             <li>
               <a
                 href={`#${service.anchor}`}
-                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {service.name}
               </a>
@@ -65,7 +65,7 @@ function resolveServiceCta(target: ServiceCtaTarget): {
       return (
         <section
           id={service.anchor}
-          class="scroll-mt-24 rounded-lg border border-ink/20 bg-base p-6 text-ink sm:p-8"
+          class="scroll-mt-24 rounded-lg border border-ink/20 bg-surface p-6 text-ink sm:p-8"
         >
           <div class="flex flex-col gap-5">
             <div class="space-y-2 border-b border-ink/15 pb-4">
@@ -111,7 +111,7 @@ function resolveServiceCta(target: ServiceCtaTarget): {
             <div>
               <a
                 href={cta.href}
-                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
               >
                 {cta.label}
               </a>

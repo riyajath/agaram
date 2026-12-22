@@ -36,7 +36,7 @@ function normalizePath(path: string): string {
 const activePath = normalizePath(currentPath);
 ---
 
-<header class="relative z-40 w-full border-b-2 border-major bg-base text-ink">
+<header class="relative z-40 w-full border-b-2 border-major bg-surface text-ink">
   <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
     <a
       href="/"
@@ -52,7 +52,7 @@ const activePath = normalizePath(currentPath);
       aria-expanded="false"
       aria-controls="mobile-nav-drawer"
       aria-label="Open navigation menu"
-      class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-ink/25 bg-base text-ink transition-colors hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
+      class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-ink/25 bg-surface text-ink transition-colors hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
     >
       <svg
         data-menu-icon="open"
@@ -109,7 +109,7 @@ const activePath = normalizePath(currentPath);
                 'inline-flex min-h-[44px] min-w-[44px] items-center justify-center whitespace-nowrap rounded-t-sm px-2.5 py-2 text-sm text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
                 isActive
                   ? 'border-b-2 border-major bg-major/20 font-semibold'
-                  : 'border-b-2 border-base font-medium hover:border-major hover:bg-major/15',
+                  : 'border-b-2 border-surface font-medium hover:border-major hover:bg-major/15',
               ]}
             >
               {item.label}
@@ -123,7 +123,7 @@ const activePath = normalizePath(currentPath);
   <nav
     id="mobile-nav-drawer"
     aria-label="Mobile navigation"
-    class="hidden md:hidden relative z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-ink/20 bg-base px-4 pt-2 pb-24"
+    class="hidden md:hidden relative z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-ink/20 bg-surface px-4 pt-2 pb-24"
   >
     <ul class="flex flex-col gap-1">
       {
@@ -138,7 +138,7 @@ const activePath = normalizePath(currentPath);
                   'flex min-h-[44px] min-w-[44px] w-full items-center rounded-r-md px-3 py-2 text-sm text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
                   isActive
                     ? 'border-l-4 border-major bg-major/25 font-semibold'
-                    : 'border-l-4 border-base font-medium hover:border-major hover:bg-major/15',
+                    : 'border-l-4 border-surface font-medium hover:border-major hover:bg-major/15',
                 ]}
               >
                 {item.label}

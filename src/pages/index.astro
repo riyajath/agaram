@@ -68,7 +68,7 @@ function normalizePhotoSrc(src: string): string {
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/">
-  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-4">
         <h1 class="break-words text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
@@ -86,7 +86,7 @@ function normalizePhotoSrc(src: string): string {
         <a
           href={telHref}
           data-track="call_click"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           {home.primaryCtaLabel}
         </a>
@@ -95,7 +95,7 @@ function normalizePhotoSrc(src: string): string {
           data-track="whatsapp_click"
           target={hasWhatsApp ? '_blank' : undefined}
           rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {home.secondaryCtaLabel}
         </a>
@@ -118,7 +118,7 @@ function normalizePhotoSrc(src: string): string {
         {publicClaims.length > 0 && (
           <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {publicClaims.map((claim) => (
-              <div class="min-w-0 rounded-lg border border-ink/20 bg-base p-4">
+              <div class="min-w-0 rounded-lg border border-ink/20 bg-surface p-4">
                 <dt class="text-sm font-medium text-ink/80">{claim.label}</dt>
                 <dd class="mt-1 break-words text-2xl font-bold text-ink">
                   {claim.value}
@@ -137,7 +137,7 @@ function normalizePhotoSrc(src: string): string {
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-sm font-semibold text-ink">Affiliations:</span>
             {publicAffiliations.map((affiliation) => (
-              <span class="rounded-full border border-ink/20 bg-base px-3 py-1 text-sm font-medium text-ink">
+              <span class="rounded-full border border-ink/20 bg-surface px-3 py-1 text-sm font-medium text-ink">
                 {affiliation.name}
               </span>
             ))}
@@ -147,7 +147,7 @@ function normalizePhotoSrc(src: string): string {
         {publicLicences.length > 0 && (
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {publicLicences.map((licence) => (
-              <div class="min-w-0 rounded-md border border-ink/20 bg-base p-3 text-sm text-ink">
+              <div class="min-w-0 rounded-md border border-ink/20 bg-surface p-3 text-sm text-ink">
                 <p class="break-words font-semibold text-ink">
                   {licence.nameOrNumber}
                 </p>
@@ -167,7 +167,7 @@ function normalizePhotoSrc(src: string): string {
     </section>
   )}
 
-  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -180,7 +180,7 @@ function normalizePhotoSrc(src: string): string {
         {services.map((service) => (
           <a
             href={`/services#${service.anchor}`}
-            class="group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <div class="space-y-2">
               <h3 class="break-words text-lg font-semibold text-ink">
@@ -201,7 +201,7 @@ function normalizePhotoSrc(src: string): string {
 
   <section class="w-full border-b border-ink/15 bg-major/10 py-12 text-ink sm:py-16">
     <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-base p-6">
+      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
         <div class="space-y-3">
           <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
             {home.eventSupportHeading}
@@ -213,14 +213,14 @@ function normalizePhotoSrc(src: string): string {
         <div>
           <a
             href="/event-support"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             {home.eventSupportCtaLabel}
           </a>
         </div>
       </article>
 
-      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-base p-6">
+      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
         <div class="space-y-3">
           <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
             {home.hospitalHeading}
@@ -232,7 +232,7 @@ function normalizePhotoSrc(src: string): string {
         <div>
           <a
             href="/hospital-and-corporate"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             {home.hospitalCtaLabel}
           </a>
@@ -241,7 +241,7 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-3xl space-y-2">
@@ -252,7 +252,7 @@ function normalizePhotoSrc(src: string): string {
         </div>
         <a
           href="/fleet"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           View full fleet
         </a>
@@ -268,7 +268,7 @@ function normalizePhotoSrc(src: string): string {
               : vehicle.displayName;
 
             return (
-              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink">
+              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
                 {photoSrc && (
                   <img
                     src={photoSrc}
@@ -327,7 +327,7 @@ function normalizePhotoSrc(src: string): string {
         </div>
         <a
           href="/gallery"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           View gallery
         </a>
@@ -343,7 +343,7 @@ function normalizePhotoSrc(src: string): string {
               : entry.title;
 
             return (
-              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink">
+              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
                 {photoSrc && (
                   <img
                     src={photoSrc}
@@ -377,7 +377,7 @@ function normalizePhotoSrc(src: string): string {
       ) : (
         <a
           href="/gallery"
-          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <div class="space-y-1">
             <p class="text-base font-semibold text-ink">Visit the gallery</p>
@@ -393,7 +393,7 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-base py-12 text-ink sm:py-16">
+  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-2">
         <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -427,7 +427,7 @@ function normalizePhotoSrc(src: string): string {
         <a
           href={telHref}
           data-track="call_click"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           {home.primaryCtaLabel}
         </a>
@@ -436,13 +436,13 @@ function normalizePhotoSrc(src: string): string {
           data-track="whatsapp_click"
           target={hasWhatsApp ? '_blank' : undefined}
           rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {home.secondaryCtaLabel}
         </a>
         <a
           href="/contact"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/30 bg-base px-6 py-3 text-base font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/30 bg-surface px-6 py-3 text-base font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Contact details
         </a>

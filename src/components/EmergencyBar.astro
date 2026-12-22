@@ -30,13 +30,13 @@ const isMobileBar = variant === 'mobile-bar';
   isMobileBar ? (
     <aside
       aria-label="Quick contact"
-      class="md:hidden fixed inset-x-0 bottom-0 z-50 border-t-2 border-major bg-base px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+      class="md:hidden fixed inset-x-0 bottom-0 z-50 border-t-2 border-major bg-surface px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
     >
       <div class="mx-auto grid w-full max-w-full grid-cols-2 gap-2">
         <a
           href={telHref}
           data-track="call_click"
-          class="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-2 rounded-md border border-ink/20 bg-accent px-3 py-2 text-sm font-semibold leading-none text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-2 rounded-md border border-ink/20 bg-accent px-3 py-2 text-sm font-semibold leading-none text-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           <svg
             aria-hidden="true"
@@ -57,7 +57,7 @@ const isMobileBar = variant === 'mobile-bar';
           data-track="whatsapp_click"
           target={hasWhatsApp ? '_blank' : undefined}
           rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-          class="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-2 rounded-md border border-ink/20 bg-major px-3 py-2 text-sm font-semibold leading-none text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center gap-2 rounded-md border border-ink/20 bg-major px-3 py-2 text-sm font-semibold leading-none text-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <svg
             aria-hidden="true"
@@ -84,7 +84,7 @@ const isMobileBar = variant === 'mobile-bar';
       <a
         href={telHref}
         data-track="call_click"
-        class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-ink/20 bg-accent px-3.5 py-2 text-sm font-semibold leading-none text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-ink/20 bg-accent px-3.5 py-2 text-sm font-semibold leading-none text-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
       >
         <svg
           aria-hidden="true"
@@ -105,7 +105,7 @@ const isMobileBar = variant === 'mobile-bar';
         data-track="whatsapp_click"
         target={hasWhatsApp ? '_blank' : undefined}
         rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-        class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-ink/20 bg-major px-3.5 py-2 text-sm font-semibold leading-none text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-ink/20 bg-major px-3.5 py-2 text-sm font-semibold leading-none text-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <svg
           aria-hidden="true"

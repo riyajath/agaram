@@ -91,7 +91,7 @@ const validSocialLinks = settings.socialLinks.filter(
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/contact">
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -106,7 +106,7 @@ const validSocialLinks = settings.socialLinks.filter(
 
   <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <div class="space-y-2">
           <h2 class="text-lg font-bold text-ink">Primary Phone</h2>
           {hasPhone ? (
@@ -124,7 +124,7 @@ const validSocialLinks = settings.socialLinks.filter(
             <a
               href={telHref}
               data-track="call_click"
-              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
             >
               Call {trimmedPhone}
             </a>
@@ -132,7 +132,7 @@ const validSocialLinks = settings.socialLinks.filter(
         )}
       </article>
 
-      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <div class="space-y-2">
           <h2 class="text-lg font-bold text-ink">WhatsApp</h2>
           {hasWhatsApp ? (
@@ -152,7 +152,7 @@ const validSocialLinks = settings.socialLinks.filter(
               data-track="whatsapp_click"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               Chat on WhatsApp
             </a>
@@ -160,7 +160,7 @@ const validSocialLinks = settings.socialLinks.filter(
         )}
       </article>
 
-      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <div class="space-y-2">
           <h2 class="text-lg font-bold text-ink">Email</h2>
           {hasEmail ? (
@@ -177,7 +177,7 @@ const validSocialLinks = settings.socialLinks.filter(
           <div>
             <a
               href={mailtoHref}
-              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               Send an Email
             </a>
@@ -195,7 +195,7 @@ const validSocialLinks = settings.socialLinks.filter(
       )}
 
       {(formattedAddress.length > 0 || mapHref.length > 0 || gbpHref.length > 0) && (
-        <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-base p-6 text-ink md:col-span-2">
+        <article class="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink md:col-span-2">
           <div class="space-y-2">
             <h2 class="text-lg font-bold text-ink">Address & Location</h2>
             {formattedAddress.length > 0 && (
@@ -212,7 +212,7 @@ const validSocialLinks = settings.socialLinks.filter(
                   href={mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   Open in Google Maps
                 </a>
@@ -222,7 +222,7 @@ const validSocialLinks = settings.socialLinks.filter(
                   href={gbpHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   Google Business Profile
                 </a>
@@ -242,7 +242,7 @@ const validSocialLinks = settings.socialLinks.filter(
         </h2>
         <ul class="flex flex-wrap gap-2" aria-label="Districts served">
           {districts.map((district) => (
-            <li class="rounded-full border border-ink/20 bg-base px-4 py-1.5 text-sm font-semibold text-ink">
+            <li class="rounded-full border border-ink/20 bg-surface px-4 py-1.5 text-sm font-semibold text-ink">
               {district}
             </li>
           ))}
@@ -252,7 +252,7 @@ const validSocialLinks = settings.socialLinks.filter(
   )}
 
   {validSocialLinks.length > 0 && (
-    <section class="w-full border-t border-ink/15 bg-base py-10 text-ink sm:py-12">
+    <section class="w-full border-t border-ink/15 bg-surface py-10 text-ink sm:py-12">
       <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl font-bold tracking-tight text-ink">
           Connect With Us
@@ -264,7 +264,7 @@ const validSocialLinks = settings.socialLinks.filter(
                 href={link.url.trim()}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {link.platform}
               </a>
@@ -283,19 +283,19 @@ const validSocialLinks = settings.socialLinks.filter(
       <div class="flex flex-wrap gap-3">
         <a
           href="/event-support"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           Event Support Form
         </a>
         <a
           href="/hospital-and-corporate"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Hospital & Corporate Form
         </a>
         <a
           href="/faq"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Frequently Asked Questions
         </a>

@@ -8,7 +8,7 @@
 2. **Zero Backend Data Handling:** Enquiries never touch a server, database, or analytics payload. Forms validate and construct `https://wa.me/...` links purely in the browser.
 3. **Single Source of Truth for Business Facts:** Phone numbers, WhatsApp numbers, email, address, hours, districts served, domain, social links, logo, sharing images, and verifiable claims live **only** in `content/site-settings.json`. Never hardcode them in `.astro`, `.ts`, `.tsx`, or schema files.
 4. **Fail-Closed Build Guards:** Invalid gallery entries, unverified claims, missing fleet equipment, the words `"licensed"`/`"certified"` without a licence record, or any `PLACEHOLDER` token in a production build **must fail the build immediately** with a descriptive error.
-5. **Four-Token Brand System:** Only the four owner-supplied hex tokens (`#f2f2f2`, `#161616`, `#52C8FF`, `#ffa62b`) are allowed for UI styling.
+5. **Four-Token Brand System:** Only the three approved brand hex colors mapped across four tokens (`--bg-base: #f2f2f2`, `--text-main: #161616`, `--brand-major: #c1272d`, `--brand-accent: #161616`) are allowed for UI styling (mapped in Tailwind v4 as `--color-surface`, `--color-ink`, `--color-major`, `--color-accent` so `text-base` remains Tailwind's `1rem` font-size utility).
 6. **Strict Budget & Privacy:** Zero cookies, zero consent banners, zero external font networks, zero embedded maps/videos/feeds, and $\le 100\text{ KB}$ compressed JavaScript per public page (excluding Umami).
 7. **No AI-Only Artifacts:** Do not generate `llms.txt`, markdown mirrors of pages, or content-chunking endpoints (`NG-017`).
 
@@ -116,28 +116,43 @@ agaram-ambulance/
 
 ## 4. Brand Tokens & UI System
 
-Define these four tokens once in `src/styles/global.css` and map them in Tailwind. Do not introduce any additional brand colors.
+Define these four design tokens once in `src/styles/global.css` and map them in Tailwind. Use a strict monochromatic brand palette built around **brand red `#c1272d`**, black `#161616`, and white `#f2f2f2`. Do not introduce any additional brand colors.
 
 ```css
 :root {
   --bg-base: #f2f2f2;      /* Page background, cards, whitespace (60–70%) */
   --text-main: #161616;    /* Headings, body copy, labels, text on buttons */
-  --brand-major: #52C8FF;  /* Header accents, borders, icons, active nav, secondary CTAs */
-  --brand-accent: #ffa62b; /* Primary Call, WhatsApp, form submit, urgent badges, focus rings */
+  --brand-major: #c1272d;  /* Header accents, borders, icons, active nav, secondary CTAs */
+  --brand-accent: #161616; /* Primary Call, WhatsApp, form submit, urgent badges, focus rings */
 }
 ```
 
 ### Accessibility & Layout Rules (`FR-017`)
+
 - **Language:** `<html lang="en-IN">`
 - **Viewport range:** `360px` to `1920px` with zero horizontal overflow.
 - **Skip link:** First focusable element on every page (`Skip to main content`).
-- **Contrast & Targets:** Minimum `4.5:1` contrast ratio for body text (note: use `--text-main` `#161616` on `--brand-accent` `#ffa62b` and `--brand-major` `#52C8FF` buttons). Primary tap targets must be $\ge 44 \times 44\text{ px}$.
-- **Reduced motion:** Wrap all transitions/animations in `@media (prefers-reduced-motion: no-preference)`.
+- **Contrast:** Minimum `4.5:1` contrast ratio for body text. Use `#161616` text on `#f2f2f2` backgrounds and `#f2f2f2` text on `#c1272d` or `#161616` buttons.
+- **Primary tap targets:** Minimum `44×44px`.
+- **Reduced motion:** Wrap all transitions and animations in `@media (prefers-reduced-motion: no-preference)`.
 - **Persistent Call & WhatsApp (`FR-002`):**
-  - `< 768px`: Fixed bottom bar containing both labeled buttons (`"Call now"` and `"WhatsApp"`), with bottom padding on `<body>` so footer links are never obscured. Remains visible when mobile menu is open or closed.
-  - `>= 768px`: Rendered inside the `<Header>`.
-- **Fonts:** Self-hosted WOFF2 files in `/public/fonts/` with `font-display: swap`.
+  - **Below 768px:** Display a fixed bottom bar containing two clearly labeled buttons (`Call now` and `WhatsApp`). Use a high-contrast black-and-red visual treatment with white text. Add sufficient bottom padding to `<body>` so footer links and content are never obscured. The bar must remain visible whether the mobile navigation menu is open or closed.
+  - **768px and above:** Render both Call and WhatsApp actions inside the `<Header>`.
+- **Fonts:** Use self-hosted WOFF2 font files in `/public/fonts/` with `font-display: swap`.
 
+### Visual Direction
+
+- **Primary brand color:** Red `#c1272d`.
+- **Black:** `#161616`.
+- **White:** `#f2f2f2`.
+- **Design style:** Bold, minimal, high-contrast, modern, and professional.
+- Use red strategically for brand identity, active states, important accents, borders, and visual emphasis.
+- Use black for strong CTAs, navigation, headings, and high-impact sections.
+- Use white for page backgrounds, cards, and negative space.
+- Maintain consistent color usage across all pages and components.
+- Do not introduce blue, orange, pure white, grey, gradients, or additional decorative colors.
+- Use opacity variations of the three approved colors only when necessary for subtle visual hierarchy.
+- Maintain accessible contrast across text, buttons, icons, borders, focus indicators, and interactive states.
 ---
 
 ## 5. Content Schemas & Data Rules

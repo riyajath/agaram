@@ -53,7 +53,7 @@ for (const extraType of Array.from(presentTypes).sort()) {
 >
   {
     entries.length === 0 ? (
-      <div class="rounded-lg border border-ink/20 bg-base p-8 text-center text-ink">
+      <div class="rounded-lg border border-ink/20 bg-surface p-8 text-center text-ink">
         <p class="text-base font-semibold text-ink">No gallery photos published yet</p>
         <p class="mt-2 text-sm text-ink/80">
           Event photos and coverage highlights will appear here once published.
@@ -71,7 +71,7 @@ for (const extraType of Array.from(presentTypes).sort()) {
               type="button"
               data-gallery-filter="All"
               aria-pressed="true"
-              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-major bg-major px-4 py-2 text-sm font-semibold text-ink motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-major bg-major px-4 py-2 text-sm font-semibold text-surface motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               All
             </button>
@@ -80,7 +80,7 @@ for (const extraType of Array.from(presentTypes).sort()) {
                 type="button"
                 data-gallery-filter={eventType}
                 aria-pressed="false"
-                class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/25 bg-base px-4 py-2 text-sm font-medium text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-4 py-2 text-sm font-medium text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {eventType}
               </button>
@@ -116,7 +116,7 @@ for (const extraType of Array.from(presentTypes).sort()) {
               <article
                 data-gallery-card
                 data-event-type={eventType}
-                class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-base text-ink"
+                class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink"
               >
                 {mainPhoto && (
                   <div class="flex flex-col gap-2 p-3 pb-0">
@@ -199,7 +199,7 @@ for (const extraType of Array.from(presentTypes).sort()) {
         <div
           data-gallery-empty
           role="status"
-          class="hidden rounded-lg border border-ink/20 bg-base p-6 text-center text-sm text-ink"
+          class="hidden rounded-lg border border-ink/20 bg-surface p-6 text-center text-sm text-ink"
         >
           No gallery entries match the selected category.
         </div>
@@ -244,9 +244,11 @@ for (const extraType of Array.from(presentTypes).sort()) {
           button.classList.toggle('bg-major', isActive);
           button.classList.toggle('border-major', isActive);
           button.classList.toggle('font-semibold', isActive);
-          button.classList.toggle('bg-base', !isActive);
+          button.classList.toggle('text-surface', isActive);
+          button.classList.toggle('bg-surface', !isActive);
           button.classList.toggle('border-ink/25', !isActive);
           button.classList.toggle('font-medium', !isActive);
+          button.classList.toggle('text-ink', !isActive);
         });
 
         if (statusEl) {

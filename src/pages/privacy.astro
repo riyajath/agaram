@@ -21,7 +21,7 @@ const TRACKED_EVENTS = [
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/privacy">
-  <section class="w-full border-b border-ink/15 bg-base py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -36,7 +36,7 @@ const TRACKED_EVENTS = [
 
   <div class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <div class="max-w-3xl space-y-8">
-      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <h2 class="text-xl font-bold tracking-tight text-ink">
           Enquiry forms
         </h2>
@@ -48,7 +48,7 @@ const TRACKED_EVENTS = [
         </p>
       </section>
 
-      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <h2 class="text-xl font-bold tracking-tight text-ink">
           Cookies &amp; tracking
         </h2>
@@ -57,7 +57,7 @@ const TRACKED_EVENTS = [
         </p>
       </section>
 
-      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <h2 class="text-xl font-bold tracking-tight text-ink">
           Analytics
         </h2>
@@ -76,7 +76,7 @@ const TRACKED_EVENTS = [
         </p>
       </section>
 
-      <section class="space-y-3 rounded-lg border border-ink/20 bg-base p-6 text-ink">
+      <section class="space-y-3 rounded-lg border border-ink/20 bg-surface p-6 text-ink">
         <h2 class="text-xl font-bold tracking-tight text-ink">
           Third-party links
         </h2>
@@ -95,14 +95,14 @@ const TRACKED_EVENTS = [
         <div class="flex flex-wrap gap-3">
           <a
             href="/contact"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
           >
             Contact {settings.businessName}
           </a>
           {hasEmail && (
             <a
               href={mailtoHref}
-              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center break-all rounded-md border border-ink/25 bg-base px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center break-all rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               {trimmedEmail}
             </a>
