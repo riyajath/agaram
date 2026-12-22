@@ -15,5 +15,5 @@
 | 13 | Unit Test Suite | `tests/whatsapp.test.ts`, `tests/validation.test.ts`, `tests/content-guards.test.ts`, `tests/seo-consistency.test.ts` | Done |
 | 14 | Final Verification | Checks, tests, build validation, <= 100 KB gz JS budget, token/a11y audit (`eslint.config.*` & launch owner data pending) | Done |
 | 15-16 | Brand Palette & `.text-base` Fix | Red/black/white tokens (`#c1272d`, `#161616`, `#f2f2f2`), `--color-surface` rename, solid CTA contrast (`src/*`, `ARCHITECTURE.md`) | Done (`a19fe43`) |
-| 17 | Media Placeholder & Visual Polish | `MediaPlaceholder.astro`, `global.css` polish & reduced-motion video rules, `BaseLayout.astro` missing-media handler | Done |
-| 18 | Hero Video & Placeholder Wiring | `index.astro`, `services.astro`, `fleet.astro`, `event-support.astro`, `hospital-and-corporate.astro` | In Progress |
+| 17 | Media Placeholder & Visual Polish | `MediaPlaceholder.astro`, `global.css` polish & reduced-motion video rules, `BaseLayout.astro` missing-media handler | Done (`74ca0d0`) |
+| 18 | Hero Video & Placeholder Wiring | `index.astro`, `services.astro`, `fleet.astro`, `event-support.astro`, `hospital-and-corporate.astro` | Done |

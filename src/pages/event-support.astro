@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EventForm from '@/components/EventForm.astro';
+import MediaPlaceholder from '@/components/MediaPlaceholder.astro';
 import { getHomeContent, getSeoMeta, getSiteSettings } from '@/lib/content';
 import { buildGreetingUrl } from '@/lib/whatsapp';
 
@@ -68,7 +69,7 @@ const supportedEventCategories: readonly EventCategory[] = [
   description={seo.description}
   pathname="/event-support"
 >
-  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-14 text-ink sm:py-20">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-3">
         <h1 class="break-words text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -118,10 +119,10 @@ const supportedEventCategories: readonly EventCategory[] = [
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-major/10 py-10 text-ink sm:py-12">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-2">
-        <h2 class="text-2xl font-bold tracking-tight text-ink">
+  <section class="w-full border-b border-ink/15 bg-major/10 py-14 text-ink sm:py-20">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2.5">
+        <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Supported Event Types
         </h2>
         <p class="text-base leading-relaxed text-ink/85">
@@ -129,9 +130,32 @@ const supportedEventCategories: readonly EventCategory[] = [
         </p>
       </div>
 
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <MediaPlaceholder
+          src="/images/events-standby.webp"
+          alt="Dedicated ambulance standby positioned for public event medical coverage"
+          width={1200}
+          height={750}
+          aspectClass="aspect-[16/10]"
+          label="Event Standby Coverage"
+          hint="1200 × 750 px · 16:10"
+          loading="lazy"
+        />
+        <MediaPlaceholder
+          src="/images/events-medical-camp.webp"
+          alt="Ambulance transport readiness and standby support at a community medical camp"
+          width={1200}
+          height={750}
+          aspectClass="aspect-[16/10]"
+          label="Medical Camp Support"
+          hint="1200 × 750 px · 16:10"
+          loading="lazy"
+        />
+      </div>
+
       <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {supportedEventCategories.map((category) => (
-          <li class="flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-surface p-5 text-ink">
+          <li class="surface-card flex min-w-0 flex-col gap-2 rounded-lg border border-ink/20 bg-surface p-5 text-ink">
             <h3 class="break-words text-base font-bold text-ink">
               {category.title}
             </h3>
@@ -146,7 +170,7 @@ const supportedEventCategories: readonly EventCategory[] = [
 
   <section
     id="event-enquiry-form"
-    class="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+    class="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
   >
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
       <div class="min-w-0 lg:col-span-2">

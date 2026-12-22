@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaPlaceholder from '@/components/MediaPlaceholder.astro';
 import {
   getFleet,
   getGallery,
@@ -53,6 +54,34 @@ const waHref = hasWhatsApp
 const fleetPreview = fleet.slice(0, 3);
 const galleryPreview = gallery.slice(0, 3);
 
+interface FleetPlaceholderCard {
+  src: string;
+  alt: string;
+  label: string;
+  title: string;
+}
+
+const fleetPlaceholderCards: readonly FleetPlaceholderCard[] = [
+  {
+    src: '/images/fleet-bls-unit.webp',
+    alt: 'Basic Life Support (BLS) ambulance unit exterior and patient cabin',
+    label: 'Fleet — BLS Unit',
+    title: 'BLS Unit',
+  },
+  {
+    src: '/images/fleet-als-icu-unit.webp',
+    alt: 'Advanced Life Support (ALS / ICU) ambulance unit for critical care transfers',
+    label: 'Fleet — ALS / ICU Unit',
+    title: 'ALS / ICU Unit',
+  },
+  {
+    src: '/images/fleet-mini-ptv-unit.webp',
+    alt: 'Compact mini-PTV ambulance unit for narrow-access patient transport',
+    label: 'Fleet — mini-PTV Unit',
+    title: 'mini-PTV Unit',
+  },
+];
+
 function normalizePhotoSrc(src: string): string {
   const trimmed = src.trim();
   if (!trimmed) return '';
@@ -68,25 +97,41 @@ function normalizePhotoSrc(src: string): string {
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/">
-  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-4">
-        <h1 class="break-words text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+  <section class="relative isolate w-full overflow-hidden border-b border-ink/15 bg-accent text-surface">
+    <video
+      class="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="/images/hero-poster.webp"
+      aria-hidden="true"
+    >
+      <source src="/media/hero-video.webm" type="video/webm" />
+      <source src="/media/hero-video.mp4" type="video/mp4" />
+    </video>
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-ink/75"></div>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+      <div class="max-w-3xl space-y-5">
+        <h1 class="break-words text-3xl font-bold leading-tight tracking-tight text-surface sm:text-4xl lg:text-5xl">
           {home.heroHeadline}
         </h1>
-        <p class="break-words text-lg leading-relaxed text-ink/90 sm:text-xl">
+        <p class="break-words text-lg leading-relaxed text-surface/90 sm:text-xl">
           {home.heroSubheadline}
         </p>
-        <p class="break-words text-base text-ink/85">
+        <p class="break-words text-base leading-relaxed text-surface/85">
           {settings.oneLineStatement}
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3.5">
         <a
           href={telHref}
           data-track="call_click"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
         >
           {home.primaryCtaLabel}
         </a>
@@ -95,14 +140,14 @@ function normalizePhotoSrc(src: string): string {
           data-track="whatsapp_click"
           target={hasWhatsApp ? '_blank' : undefined}
           rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-6 py-3 text-base font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-surface/40 bg-surface px-6 py-3 text-base font-semibold text-ink motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
         >
           {home.secondaryCtaLabel}
         </a>
       </div>
 
       {settings.businessHoursText && (
-        <p class="text-sm font-medium text-ink/80">
+        <p class="text-sm font-medium text-surface/85">
           {settings.businessHoursText}
         </p>
       )}
@@ -112,7 +157,7 @@ function normalizePhotoSrc(src: string): string {
   {hasTrustStrip && (
     <section
       aria-label="Verified credentials and service highlights"
-      class="w-full border-b border-ink/15 bg-major/15 py-8 text-ink"
+      class="w-full border-b border-ink/15 bg-major/15 py-10 text-ink"
     >
       <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
         {publicClaims.length > 0 && (
@@ -167,28 +212,40 @@ function normalizePhotoSrc(src: string): string {
     </section>
   )}
 
-  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-2">
+  <section class="w-full border-b border-ink/15 bg-surface py-14 text-ink sm:py-20">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2.5">
         <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           {home.servicesHeading}
         </h2>
-        <p class="text-base text-ink/85">{home.servicesIntro}</p>
+        <p class="text-base leading-relaxed text-ink/85">{home.servicesIntro}</p>
       </div>
 
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
           <a
             href={`/services#${service.anchor}`}
-            class="group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="surface-card group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            <div class="space-y-2">
-              <h3 class="break-words text-lg font-semibold text-ink">
-                {service.name}
-              </h3>
-              <p class="break-words text-sm leading-relaxed text-ink/85">
-                {service.answerLead}
-              </p>
+            <div class="space-y-4">
+              <MediaPlaceholder
+                src={`/images/services-${service.anchor}.webp`}
+                alt={`${service.name} ambulance service vehicle and onboard setup`}
+                width={1200}
+                height={750}
+                aspectClass="aspect-[16/10]"
+                label={service.name}
+                hint="1200 × 750 px · 16:10"
+                loading="lazy"
+              />
+              <div class="space-y-2">
+                <h3 class="break-words text-lg font-semibold text-ink">
+                  {service.name}
+                </h3>
+                <p class="break-words text-sm leading-relaxed text-ink/85">
+                  {service.answerLead}
+                </p>
+              </div>
             </div>
             <span class="text-sm font-semibold text-ink underline underline-offset-4">
               View service details
@@ -199,16 +256,28 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-major/10 py-12 text-ink sm:py-16">
-    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
-        <div class="space-y-3">
-          <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
-            {home.eventSupportHeading}
-          </h2>
-          <p class="break-words text-base leading-relaxed text-ink/85">
-            {home.eventSupportSummary}
-          </p>
+  <section class="w-full border-b border-ink/15 bg-major/10 py-14 text-ink sm:py-20">
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+      <article class="surface-card flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
+        <div class="space-y-5">
+          <MediaPlaceholder
+            src="/images/events-standby.webp"
+            alt="Event standby ambulance positioned for public gathering medical coverage"
+            width={1200}
+            height={750}
+            aspectClass="aspect-[16/10]"
+            label="Event Standby"
+            hint="1200 × 750 px · 16:10"
+            loading="lazy"
+          />
+          <div class="space-y-3">
+            <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
+              {home.eventSupportHeading}
+            </h2>
+            <p class="break-words text-base leading-relaxed text-ink/85">
+              {home.eventSupportSummary}
+            </p>
+          </div>
         </div>
         <div>
           <a
@@ -220,14 +289,26 @@ function normalizePhotoSrc(src: string): string {
         </div>
       </article>
 
-      <article class="flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
-        <div class="space-y-3">
-          <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
-            {home.hospitalHeading}
-          </h2>
-          <p class="break-words text-base leading-relaxed text-ink/85">
-            {home.hospitalSummary}
-          </p>
+      <article class="surface-card flex min-w-0 flex-col justify-between gap-6 rounded-lg border border-ink/20 bg-surface p-6">
+        <div class="space-y-5">
+          <MediaPlaceholder
+            src="/images/corporate-transfers.webp"
+            alt="Hospital inter-facility transfer and corporate ambulance coordination"
+            width={1200}
+            height={750}
+            aspectClass="aspect-[16/10]"
+            label="Hospital & Corporate"
+            hint="1200 × 750 px · 16:10"
+            loading="lazy"
+          />
+          <div class="space-y-3">
+            <h2 class="break-words text-2xl font-bold tracking-tight text-ink">
+              {home.hospitalHeading}
+            </h2>
+            <p class="break-words text-base leading-relaxed text-ink/85">
+              {home.hospitalSummary}
+            </p>
+          </div>
         </div>
         <div>
           <a
@@ -241,14 +322,14 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+  <section class="w-full border-b border-ink/15 bg-surface py-14 text-ink sm:py-20">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-3xl space-y-2">
+        <div class="max-w-3xl space-y-2.5">
           <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {home.fleetHeading}
           </h2>
-          <p class="text-base text-ink/85">{home.fleetIntro}</p>
+          <p class="text-base leading-relaxed text-ink/85">{home.fleetIntro}</p>
         </div>
         <a
           href="/fleet"
@@ -268,11 +349,13 @@ function normalizePhotoSrc(src: string): string {
               : vehicle.displayName;
 
             return (
-              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
+              <article class="surface-card flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
                 {photoSrc && (
                   <img
                     src={photoSrc}
                     alt={photoAlt}
+                    width={1200}
+                    height={900}
                     loading="lazy"
                     decoding="async"
                     class="aspect-[4/3] w-full object-cover"
@@ -298,32 +381,45 @@ function normalizePhotoSrc(src: string): string {
           })}
         </div>
       ) : (
-        <a
-          href="/fleet"
-          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-major/10 p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        >
-          <div class="space-y-1">
-            <p class="text-base font-semibold text-ink">Explore our fleet</p>
-            <p class="text-sm text-ink/80">
-              See ambulance configurations and onboard equipment details on our fleet page.
-            </p>
-          </div>
-          <span class="text-sm font-semibold text-ink underline underline-offset-4">
-            Go to fleet
-          </span>
-        </a>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {fleetPlaceholderCards.map((card) => (
+            <a
+              href="/fleet"
+              class="surface-card group flex min-h-[44px] min-w-[44px] flex-col justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-5 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              <div class="space-y-3.5">
+                <MediaPlaceholder
+                  src={card.src}
+                  alt={card.alt}
+                  width={1200}
+                  height={900}
+                  aspectClass="aspect-[4/3]"
+                  label={card.label}
+                  hint="1200 × 900 px · 4:3"
+                  loading="lazy"
+                />
+                <h3 class="break-words text-base font-semibold text-ink">
+                  {card.title}
+                </h3>
+              </div>
+              <span class="text-sm font-semibold text-ink underline underline-offset-4">
+                View fleet details
+              </span>
+            </a>
+          ))}
+        </div>
       )}
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-major/10 py-12 text-ink sm:py-16">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+  <section class="w-full border-b border-ink/15 bg-major/10 py-14 text-ink sm:py-20">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-3xl space-y-2">
+        <div class="max-w-3xl space-y-2.5">
           <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {home.galleryHeading}
           </h2>
-          <p class="text-base text-ink/85">{home.galleryIntro}</p>
+          <p class="text-base leading-relaxed text-ink/85">{home.galleryIntro}</p>
         </div>
         <a
           href="/gallery"
@@ -343,11 +439,13 @@ function normalizePhotoSrc(src: string): string {
               : entry.title;
 
             return (
-              <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
+              <article class="surface-card flex min-w-0 flex-col overflow-hidden rounded-lg border border-ink/20 bg-surface text-ink">
                 {photoSrc && (
                   <img
                     src={photoSrc}
                     alt={photoAlt}
+                    width={1200}
+                    height={900}
                     loading="lazy"
                     decoding="async"
                     class="aspect-[4/3] w-full object-cover"
@@ -377,7 +475,7 @@ function normalizePhotoSrc(src: string): string {
       ) : (
         <a
           href="/gallery"
-          class="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="surface-card flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/20 bg-surface p-6 text-ink motion-safe:transition-colors hover:border-major hover:bg-major/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <div class="space-y-1">
             <p class="text-base font-semibold text-ink">Visit the gallery</p>
@@ -393,13 +491,13 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full border-b border-ink/15 bg-surface py-12 text-ink sm:py-16">
+  <section class="w-full border-b border-ink/15 bg-surface py-14 text-ink sm:py-20">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-2">
+      <div class="max-w-3xl space-y-2.5">
         <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           {home.coverageHeading}
         </h2>
-        <p class="text-base text-ink/85">{home.coverageIntro}</p>
+        <p class="text-base leading-relaxed text-ink/85">{home.coverageIntro}</p>
       </div>
 
       {settings.districtsServed.length > 0 && (
@@ -414,13 +512,13 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="w-full bg-major/20 py-12 text-ink sm:py-16">
+  <section class="w-full bg-major/20 py-14 text-ink sm:py-20">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-2">
+      <div class="max-w-3xl space-y-2.5">
         <h2 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           {home.contactHeading}
         </h2>
-        <p class="text-base text-ink/85">{home.contactSummary}</p>
+        <p class="text-base leading-relaxed text-ink/85">{home.contactSummary}</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">

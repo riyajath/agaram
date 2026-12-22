@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Lightbox from '@/components/Lightbox.astro';
+import MediaPlaceholder from '@/components/MediaPlaceholder.astro';
 import {
   getFleet,
   getSeoMeta,
@@ -34,6 +35,38 @@ const waHref = hasWhatsApp
     )
   : '/contact';
 
+interface FleetShowcaseItem {
+  src: string;
+  alt: string;
+  title: string;
+  badge: string;
+  label: string;
+}
+
+const fleetPlaceholderShowcase: readonly FleetShowcaseItem[] = [
+  {
+    src: '/images/fleet-bls-unit.webp',
+    alt: 'BLS Ambulance Unit configured for basic life support transport',
+    title: 'BLS Ambulance Unit',
+    badge: 'BLS',
+    label: 'Fleet — BLS Unit',
+  },
+  {
+    src: '/images/fleet-als-icu-unit.webp',
+    alt: 'ALS / ICU Ambulance Unit configured for critical care transport',
+    title: 'ALS / ICU Ambulance Unit',
+    badge: 'ALS / ICU',
+    label: 'Fleet — ALS / ICU Unit',
+  },
+  {
+    src: '/images/fleet-mini-ptv-unit.webp',
+    alt: 'mini-PTV Unit configured for compact patient transport access',
+    title: 'mini-PTV Unit',
+    badge: 'mini-PTV',
+    label: 'Fleet — mini-PTV Unit',
+  },
+];
+
 function normalizePhotoSrc(src: string): string {
   const trimmed = src.trim();
   if (!trimmed) return '';
@@ -49,7 +82,7 @@ function normalizePhotoSrc(src: string): string {
 ---
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/fleet">
-  <section class="w-full border-b border-ink/15 bg-surface py-10 text-ink sm:py-14">
+  <section class="w-full border-b border-ink/15 bg-surface py-14 text-ink sm:py-20">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
       <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         Our Fleet
@@ -60,41 +93,68 @@ function normalizePhotoSrc(src: string): string {
     </div>
   </section>
 
-  <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <section class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
     {fleet.length === 0 ? (
-      <div class="rounded-lg border border-ink/20 bg-surface p-6 text-ink sm:p-8">
-        <div class="max-w-2xl space-y-3">
-          <h2 class="text-xl font-bold text-ink">
-            Fleet details are being prepared
-          </h2>
-          <p class="text-base leading-relaxed text-ink/85">
-            Vehicle photos and equipment listings are currently being updated. Reach our dispatch team directly for current ambulance availability or browse our services.
-          </p>
+      <div class="flex flex-col gap-10">
+        <div class="rounded-lg border border-ink/20 bg-surface p-6 text-ink sm:p-8">
+          <div class="max-w-2xl space-y-3">
+            <h2 class="text-xl font-bold text-ink">
+              Fleet details are being prepared
+            </h2>
+            <p class="text-base leading-relaxed text-ink/85">
+              Vehicle photos and equipment listings are currently being updated. Reach our dispatch team directly for current ambulance availability or browse our services.
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={telHref}
+              data-track="call_click"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
+            >
+              Call dispatch
+            </a>
+            <a
+              href={waHref}
+              data-track="whatsapp_click"
+              target={hasWhatsApp ? '_blank' : undefined}
+              rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Message on WhatsApp
+            </a>
+            <a
+              href="/services"
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              View services
+            </a>
+          </div>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={telHref}
-            data-track="call_click"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-major"
-          >
-            Call dispatch
-          </a>
-          <a
-            href={waHref}
-            data-track="whatsapp_click"
-            target={hasWhatsApp ? '_blank' : undefined}
-            rel={hasWhatsApp ? 'noopener noreferrer' : undefined}
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-major px-5 py-2.5 text-sm font-semibold text-surface motion-safe:transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            Message on WhatsApp
-          </a>
-          <a
-            href="/services"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ink/25 bg-surface px-5 py-2.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-major hover:bg-major/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            View services
-          </a>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {fleetPlaceholderShowcase.map((unit) => (
+            <article class="surface-card flex min-w-0 flex-col gap-4 rounded-lg border border-ink/20 bg-surface p-5 text-ink">
+              <MediaPlaceholder
+                src={unit.src}
+                alt={unit.alt}
+                width={1200}
+                height={900}
+                aspectClass="aspect-[4/3]"
+                label={unit.label}
+                hint="1200 × 900 px · 4:3"
+                loading="lazy"
+              />
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="min-w-0 flex-1 break-words text-base font-semibold text-ink">
+                  {unit.title}
+                </h3>
+                <span class="shrink-0 rounded-full bg-major/25 px-2.5 py-1 text-xs font-semibold text-ink">
+                  {unit.badge}
+                </span>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     ) : (
@@ -109,7 +169,7 @@ function normalizePhotoSrc(src: string): string {
             .filter((photo) => photo.src.length > 0);
 
           return (
-            <article class="rounded-lg border border-ink/20 bg-surface p-6 text-ink sm:p-8">
+            <article class="surface-card rounded-lg border border-ink/20 bg-surface p-6 text-ink sm:p-8">
               <div class="flex flex-col gap-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
                   <h2 class="min-w-0 flex-1 break-words text-2xl font-bold tracking-tight text-ink">
@@ -135,6 +195,8 @@ function normalizePhotoSrc(src: string): string {
                         <img
                           src={photo.src}
                           alt={photo.alt}
+                          width={1200}
+                          height={900}
                           loading="lazy"
                           decoding="async"
                           class="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 group-hover:scale-[1.02]"
