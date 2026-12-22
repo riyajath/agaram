@@ -105,10 +105,6 @@ body {
   border-color: color-mix(in oklab, var(--text-main) 15%, transparent);
 }
 
-[data-media-placeholder][data-media-state="loaded"] [data-placeholder-img] {
-  opacity: 1;
-}
-
 [data-media-placeholder][data-media-state="loaded"] [data-placeholder-fallback] {
   opacity: 0;
 }

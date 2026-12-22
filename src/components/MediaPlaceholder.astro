@@ -7,8 +7,8 @@ interface Props {
   aspectClass?: string;
   label: string;
   hint?: string;
-  loading?: 'lazy' | 'eager';
-  fetchPriority?: 'high' | 'low' | 'auto';
+  loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
   class?: string;
 }
 
@@ -17,26 +17,26 @@ const {
   alt,
   width,
   height,
-  aspectClass = 'aspect-[16/10]',
+  aspectClass = "aspect-[16/10]",
   label,
   hint,
-  loading = 'lazy',
+  loading = "lazy",
   fetchPriority,
-  class: className = '',
+  class: className = "",
 } = Astro.props;
 ---
 
 <div
   data-media-placeholder
   class:list={[
-    'relative w-full overflow-hidden rounded-lg border border-dashed border-ink/25 bg-major/5',
+    "relative w-full overflow-hidden rounded-lg border border-dashed border-ink/25 bg-major/5",
     aspectClass,
     className,
   ]}
 >
   <div
     data-placeholder-fallback
-    class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-4 text-center text-ink/70 motion-safe:transition-opacity motion-safe:duration-300"
+    class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-4 text-center text-ink/70"
   >
     <svg
       aria-hidden="true"
@@ -54,7 +54,9 @@ const {
       <circle cx="8.5" cy="9.5" r="1.5" />
       <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
     </svg>
-    <span class="text-xs font-semibold uppercase tracking-[0.12em]">{label}</span>
+    <span class="text-xs font-semibold uppercase tracking-[0.12em]">
+      {label}
+    </span>
     {hint && <span class="text-xs opacity-75">{hint}</span>}
   </div>
 
@@ -67,6 +69,6 @@ const {
     loading={loading}
     decoding="async"
     fetchpriority={fetchPriority}
-    class="relative z-10 h-full w-full object-cover opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
+    class="relative z-10 h-full w-full object-cover"
   />
 </div>

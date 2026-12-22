@@ -11,6 +11,7 @@ export interface OpenGraphMetaParams {
   description: string;
   pathname: string;
   imagePath?: string;
+  originOverride?: string;
 }
 
 export interface OpenGraphMeta {
@@ -18,9 +19,20 @@ export interface OpenGraphMeta {
   description: string;
   url: string;
   image: string;
+  imageType?: string;
   type: 'website';
   siteName: string;
   locale: 'en_IN';
+}
+
+function inferImageMimeType(imageUrl: string): string | undefined {
+  const cleanUrl = imageUrl.split(/[?#]/, 1)[0].trim().toLowerCase();
+  if (cleanUrl.endsWith('.webp')) return 'image/webp';
+  if (cleanUrl.endsWith('.png')) return 'image/png';
+  if (cleanUrl.endsWith('.jpg') || cleanUrl.endsWith('.jpeg')) {
+    return 'image/jpeg';
+  }
+  return undefined;
 }
 
 function hasUsableValue(value?: string | null): value is string {
@@ -77,18 +89,32 @@ export function buildOpenGraphMeta(params: OpenGraphMetaParams): OpenGraphMeta {
       ? params.imagePath
       : params.settings.defaultSharingImage;
 
-  return {
+  const trimmedOverride = params.originOverride?.trim();
+  const imageDomain =
+    trimmedOverride && trimmedOverride.length > 0
+      ? trimmedOverride
+      : params.settings.domain;
+  const image =
+    resolvedImagePath.trim().length > 0
+      ? buildAbsoluteAssetUrl(imageDomain, resolvedImagePath)
+      : '';
+  const imageType = image.length > 0 ? inferImageMimeType(image) : undefined;
+
+  const meta: OpenGraphMeta = {
     title: params.title,
     description: params.description,
     url: buildCanonicalUrl(params.settings.domain, params.pathname),
-    image:
-      resolvedImagePath.trim().length > 0
-        ? buildAbsoluteAssetUrl(params.settings.domain, resolvedImagePath)
-        : '',
+    image,
     type: 'website',
     siteName: params.settings.businessName,
     locale: 'en_IN',
   };
+
+  if (imageType) {
+    meta.imageType = imageType;
+  }
+
+  return meta;
 }
 
 export function buildLocalBusinessJsonLd(

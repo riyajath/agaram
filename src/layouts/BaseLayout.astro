@@ -36,6 +36,17 @@ const deployEnv =
 const isProd = isProductionEnv(deployEnv);
 const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
 
+const previewAssetOrigin = !isProd
+  ? (
+      [
+        import.meta.env.SITE_ORIGIN,
+        process.env.SITE_ORIGIN,
+        process.env.VERCEL_PROJECT_PRODUCTION_URL,
+        process.env.VERCEL_URL,
+      ].find((value) => typeof value === 'string' && value.trim().length > 0) ?? ''
+    ).trim()
+  : '';
+
 const robotsContent = getRobotsContent({ deployEnv, forceNoIndex });
 const og = buildOpenGraphMeta({
   settings,
@@ -43,6 +54,8 @@ const og = buildOpenGraphMeta({
   description,
   pathname,
   imagePath,
+  originOverride:
+    !isProd && previewAssetOrigin.length > 0 ? previewAssetOrigin : undefined,
 });
 
 const hasOgImage =
@@ -71,6 +84,11 @@ const localBusinessJsonLd = buildLocalBusinessJsonLd(settings);
     <meta property="og:site_name" content={og.siteName} />
     <meta property="og:locale" content={og.locale} />
     {hasOgImage && <meta property="og:image" content={og.image} />}
+    {hasOgImage && og.imageType && <meta property="og:image:type" content={og.imageType} />}
+    <meta name="twitter:card" content={hasOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={og.title} />
+    <meta name="twitter:description" content={og.description} />
+    {hasOgImage && <meta name="twitter:image" content={og.image} />}
     <JsonLd data={localBusinessJsonLd} />
     {extraJsonLd.map((schema) => <JsonLd data={schema} />)}
     {
