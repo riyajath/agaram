@@ -29,7 +29,7 @@
   "socialLinks": [],
   "googleBusinessProfileUrl": "",
   "logo": "/images/brand/logo.png",
-  "defaultSharingImage": "content/images/brand/og-default.png",
+  "defaultSharingImage": "/images/brand/og-default.webp",
   "claims": [],
   "affiliations": [],
   "licences": []
