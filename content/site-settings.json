@@ -3,17 +3,17 @@
   "ownerContact": "Akram",
   "domain": "agaramambulance.com",
   "oneLineStatement": "Ambulance transport and event medical support across Southern Tamil Nadu.",
-  "primaryPhone": "PLACEHOLDER",
+  "primaryPhone": "+91 9894416515",
   "whatsappNumber": "",
   "whatsappGreeting": "Hello Agaram Ambulance, I would like to enquire about ambulance transport or event medical support.",
-  "email": "PLACEHOLDER",
+  "email": "agaramambulance@gmail.com",
   "address": {
-    "street": "PLACEHOLDER",
-    "locality": "PLACEHOLDER",
+    "street": "Kallidaikurichi-Ambasamudram Road",
+    "locality": "Ambasamudram",
     "city": "Tirunelveli",
     "district": "Tirunelveli",
     "state": "Tamil Nadu",
-    "pinCode": "PLACEHOLDER"
+    "pinCode": "627416"
   },
   "mapLink": "PLACEHOLDER",
   "businessHoursText": "24 hours a day, 7 days a week",
@@ -23,12 +23,12 @@
     "Thoothukudi",
     "Tenkasi",
     "Kanyakumari",
-    "Virudhunagar",
-    "Madurai"
+    "Madurai",
+    "All over Tamil Nadu"
   ],
   "socialLinks": [],
   "googleBusinessProfileUrl": "",
-  "logo": "content/images/brand/logo.png",
+  "logo": "/images/brand/logo.png",
   "defaultSharingImage": "content/images/brand/og-default.png",
   "claims": [],
   "affiliations": [],

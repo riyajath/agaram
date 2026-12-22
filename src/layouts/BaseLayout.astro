@@ -50,6 +50,17 @@ const hasOgImage =
   og.image.trim().length > 0 &&
   !og.image.includes('PLACEHOLDER');
 
+const rawLogo =
+  typeof settings.logo === 'string' ? settings.logo.trim() : '';
+const logoHref =
+  rawLogo.length > 0 && !rawLogo.includes('PLACEHOLDER')
+    ? rawLogo.startsWith('http://') ||
+      rawLogo.startsWith('https://') ||
+      rawLogo.startsWith('/')
+      ? rawLogo
+      : `/${rawLogo}`
+    : '';
+
 const localBusinessJsonLd = buildLocalBusinessJsonLd(settings);
 ---
 
@@ -58,6 +69,7 @@ const localBusinessJsonLd = buildLocalBusinessJsonLd(settings);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {logoHref && <link rel="icon" type="image/png" href={logoHref} />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />

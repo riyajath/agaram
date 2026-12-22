@@ -47,6 +47,14 @@ const hasEmail = isValidPublicValue(settings.email);
 const emailHref = hasEmail ? `mailto:${settings.email.trim()}` : '';
 
 const hasHours = isValidPublicValue(settings.businessHoursText);
+const rawLogo = isValidPublicValue(settings.logo) ? settings.logo.trim() : '';
+const logoHref = rawLogo
+  ? rawLogo.startsWith('http://') ||
+    rawLogo.startsWith('https://') ||
+    rawLogo.startsWith('/')
+    ? rawLogo
+    : `/${rawLogo}`
+  : '';
 const hasMapLink = isSafeExternalUrl(settings.mapLink);
 const hasGoogleProfile = isSafeExternalUrl(settings.googleBusinessProfileUrl);
 
@@ -98,9 +106,25 @@ const currentYear = new Date().getFullYear();
   <div class="mx-auto w-full max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div class="min-w-0 space-y-4">
-        <h2 class="border-l-4 border-accent pl-3 text-lg font-bold leading-snug tracking-tight text-ink break-words">
-          {settings.businessName}
-        </h2>
+        {
+          logoHref ? (
+            <h2 class="leading-none">
+              <img
+                src={logoHref}
+                alt={settings.businessName}
+                width="300"
+                height="80"
+                class="h-10 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </h2>
+          ) : (
+            <h2 class="border-l-4 border-accent pl-3 text-lg font-bold leading-snug tracking-tight text-ink break-words">
+              {settings.businessName}
+            </h2>
+          )
+        }
         {
           hasHours && (
             <div class="space-y-1">

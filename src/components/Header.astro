@@ -34,6 +34,18 @@ function normalizePath(path: string): string {
 }
 
 const activePath = normalizePath(currentPath);
+
+function resolveLogoHref(value: string | undefined | null): string {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  if (trimmed.length === 0 || trimmed.includes('PLACEHOLDER')) return '';
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return trimmed;
+  }
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
+const logoHref = resolveLogoHref(settings.logo);
 ---
 
 <header class="relative z-40 w-full border-b-2 border-major bg-surface text-ink">
@@ -41,9 +53,26 @@ const activePath = normalizePath(currentPath);
     <a
       href="/"
       aria-current={activePath === '/' ? 'page' : undefined}
-      class="inline-flex min-h-[44px] min-w-[44px] max-w-full flex-1 items-center rounded-sm border-l-4 border-accent pl-3 pr-2 text-lg font-bold leading-tight tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:order-1 md:flex-none md:shrink-0 md:text-xl"
+      class:list={[
+        'inline-flex min-h-[44px] min-w-[44px] max-w-full flex-1 items-center rounded-sm pr-2 text-lg font-bold leading-tight tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:order-1 md:flex-none md:shrink-0 md:text-xl',
+        !logoHref && 'border-l-4 border-accent pl-3',
+      ]}
     >
-      <span class="break-words">{settings.businessName}</span>
+      {
+        logoHref ? (
+          <img
+            src={logoHref}
+            alt={settings.businessName}
+            width="300"
+            height="80"
+            class="h-10 w-auto sm:h-11 object-contain"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <span class="break-words">{settings.businessName}</span>
+        )
+      }
     </a>
 
     <button
