@@ -19,6 +19,8 @@ body {
   background-color: var(--bg-base);
   color: var(--text-main);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   font-family:
     system-ui,
     -apple-system,
@@ -29,6 +31,17 @@ body {
     Arial,
     "Noto Sans",
     sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
 }
 
 body {
@@ -87,6 +100,23 @@ body {
   min-height: 44px;
 }
 
+[data-media-placeholder][data-media-state="loaded"] {
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--text-main) 15%, transparent);
+}
+
+[data-media-placeholder][data-media-state="loaded"] [data-placeholder-img] {
+  opacity: 1;
+}
+
+[data-media-placeholder][data-media-state="loaded"] [data-placeholder-fallback] {
+  opacity: 0;
+}
+
+[data-media-placeholder][data-media-state="missing"] [data-placeholder-img] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -100,5 +130,22 @@ body {
       color 150ms ease,
       opacity 150ms ease,
       transform 150ms ease;
+  }
+
+  .surface-card {
+    transition:
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .surface-card:hover {
+    border-color: color-mix(in oklab, var(--text-main) 35%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
   }
 }

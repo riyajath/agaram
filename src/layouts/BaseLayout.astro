@@ -126,7 +126,54 @@ const localBusinessJsonLd = buildLocalBusinessJsonLd(settings);
         });
       }
 
+      function updateMediaState(
+        img: HTMLImageElement,
+        state: 'loaded' | 'missing',
+      ): void {
+        const container = img.closest('[data-media-placeholder]');
+        if (!(container instanceof HTMLElement)) return;
+        container.dataset.mediaState = state;
+        if (state === 'loaded') {
+          img.dataset.loaded = 'true';
+        }
+      }
+
+      function initMediaPlaceholders(): void {
+        if (document.documentElement.dataset.mediaPlaceholdersInit === 'true') return;
+        document.documentElement.dataset.mediaPlaceholdersInit = 'true';
+
+        const images = document.querySelectorAll<HTMLImageElement>('[data-placeholder-img]');
+        for (const img of images) {
+          if (img.complete) {
+            updateMediaState(img, img.naturalWidth > 0 ? 'loaded' : 'missing');
+          }
+        }
+
+        document.addEventListener(
+          'load',
+          (event: Event) => {
+            const target = event.target;
+            if (target instanceof HTMLImageElement && target.matches('[data-placeholder-img]')) {
+              updateMediaState(target, target.naturalWidth > 0 ? 'loaded' : 'missing');
+            }
+          },
+          true,
+        );
+
+        document.addEventListener(
+          'error',
+          (event: Event) => {
+            const target = event.target;
+            if (target instanceof HTMLImageElement && target.matches('[data-placeholder-img]')) {
+              updateMediaState(target, 'missing');
+            }
+          },
+          true,
+        );
+      }
+
       initTrackDelegation();
+      initMediaPlaceholders();
     </script>
   </body>
 </html>
